@@ -50,25 +50,36 @@ curl -k -X GET \
 | `PUT` | `/api/channels/{channelId}` | Update a channel |
 | `DELETE` | `/api/channels/{channelId}` | Delete a channel |
 
+### Channel Deployment
+
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/api/channels/_redeployAll` | Redeploy all channels |
+| `POST` | `/api/channels/{channelId}/_deploy` | Deploy a single channel |
+| `POST` | `/api/channels/_deploy` | Deploy selected channels |
+| `POST` | `/api/channels/{channelId}/_undeploy` | Undeploy a single channel |
+| `POST` | `/api/channels/_undeploy` | Undeploy selected channels |
+
 ### Channel Status and Control
 
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/api/channels/statuses` | Get all channel statuses |
-| `POST` | `/api/channels/_deploy` | Deploy channels |
-| `POST` | `/api/channels/_undeploy` | Undeploy channels |
+| `GET` | `/api/channels/{channelId}/status` | Get a single channel status |
 | `POST` | `/api/channels/{channelId}/_start` | Start a channel |
 | `POST` | `/api/channels/{channelId}/_stop` | Stop a channel |
 | `POST` | `/api/channels/{channelId}/_pause` | Pause a channel |
 | `POST` | `/api/channels/{channelId}/_resume` | Resume a channel |
 | `POST` | `/api/channels/{channelId}/_halt` | Halt a channel |
+| `POST` | `/api/channels/{channelId}/connector/{metaDataId}/_start` | Start a connector |
+| `POST` | `/api/channels/{channelId}/connector/{metaDataId}/_stop` | Stop a connector |
 
 ### Channel Groups
 
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/api/channelgroups` | List all channel groups |
-| `POST` | `/api/channelgroups` | Create/update channel groups |
+| `POST` | `/api/channelgroups/_bulkUpdate` | Update channel groups |
 
 ### Channel Statistics
 
@@ -76,7 +87,8 @@ curl -k -X GET \
 |---|---|---|
 | `GET` | `/api/channels/statistics` | Get statistics for all channels |
 | `GET` | `/api/channels/{channelId}/statistics` | Get statistics for a channel |
-| `DELETE` | `/api/channels/statistics` | Reset statistics |
+| `POST` | `/api/channels/_clearStatistics` | Clear statistics for specific channels |
+| `POST` | `/api/channels/_clearAllStatistics` | Clear all statistics including lifetime |
 
 ### Messages
 
@@ -87,7 +99,8 @@ curl -k -X GET \
 | `POST` | `/api/channels/{channelId}/messages` | Send a new message |
 | `DELETE` | `/api/channels/{channelId}/messages` | Remove messages |
 | `POST` | `/api/channels/{channelId}/messages/_reprocess` | Reprocess messages |
-| `GET` | `/api/channels/{channelId}/messages/{messageId}/attachments` | Get attachments |
+| `GET` | `/api/channels/{channelId}/messages/{messageId}/attachments` | Get message attachments |
+| `GET` | `/api/channels/{channelId}/messages/{messageId}/attachments/{attachmentId}` | Get a specific attachment |
 
 ### Configuration
 
@@ -142,14 +155,13 @@ curl -k -X GET \
 
 | Method | Path | Description |
 |---|---|---|
-| `GET` | `/api/extensions` | List installed extensions |
+| `GET` | `/api/extensions/connectors` | List installed connector metadata |
+| `GET` | `/api/extensions/plugins` | List installed plugin metadata |
 | `GET` | `/api/extensions/{extensionName}` | Get extension metadata |
-
-### Engine
-
-| Method | Path | Description |
-|---|---|---|
-| `GET` | `/api/engine` | Get engine status |
+| `GET` | `/api/extensions/{extensionName}/enabled` | Check if extension is enabled |
+| `POST` | `/api/extensions/{extensionName}/_setEnabled` | Enable or disable an extension |
+| `GET` | `/api/extensions/{extensionName}/properties` | Get extension properties |
+| `PUT` | `/api/extensions/{extensionName}/properties` | Set extension properties |
 
 ### System
 
@@ -166,14 +178,23 @@ curl -k -X GET \
 
 ---
 
-## Javadocs
+## API Documentation
 
-The full API documentation is available as generated Javadocs at:
+### Swagger / OpenAPI
+
+OIE provides an interactive Swagger UI and OpenAPI specification:
 ```
-http://<host>:8080/javadocs/
+https://<host>:8443/api
 ```
 
-This includes detailed parameter descriptions, request/response schemas, and example payloads.
+The OpenAPI spec is available in JSON and YAML formats at `/api/openapi.json` and `/api/openapi.yaml`. The Swagger UI includes parameter descriptions, request/response schemas, and example payloads.
+
+### User API Javadocs
+
+Generated Javadocs for the User API (classes available in channel scripts) are served at:
+```
+https://<host>:8443/javadocs/
+```
 
 ---
 
