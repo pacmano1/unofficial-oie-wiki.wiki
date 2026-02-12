@@ -34,7 +34,7 @@ The properties file also includes settings for connection pool sizing:
 - `database.max-connections` - Max connections for read/write operations (default: 20)
 - `database-readonly.max-connections` - Max connections for read-only operations (default: 20)
 
-A read-write split option (`database.enable-read-write-split`) lets you separate read-only queries onto their own connection pool. You can optionally point that pool at a different host (e.g., a read replica) using the `database-readonly.*` properties.
+Read-write splitting is enabled by default (`database.enable-read-write-split = true`), which separates read-only queries onto their own connection pool. By default the read-only pool uses the same connection information as the main pool, but you can point it at a different host (e.g., a read replica) using the `database-readonly.*` properties.
 
 ---
 
@@ -55,6 +55,6 @@ The file `conf/dbdrivers.xml` defines the database drivers available in the **Da
 
 ## Schema and Migration
 
-OIE creates and updates its database schema automatically on startup. After an upgrade, check **Settings > Database Tasks** in the Administrator for any pending migration tasks that may need to run.
+OIE creates and updates its database schema automatically on startup. After an upgrade, check **Settings > Database Tasks** in the Administrator for optional cleanup tasks such as removing old tables from prior versions or adding missing indexes.
 
 [Back to Home](Home)
