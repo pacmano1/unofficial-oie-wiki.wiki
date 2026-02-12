@@ -28,15 +28,15 @@ The server keystore stores TLS certificates:
 
 ```properties
 keystore.path = ${dir.appdata}/keystore.jks
-keystore.storepass = <change-me>
-keystore.keypass = <change-me>
+keystore.storepass = 81uWxplDtB
+keystore.keypass = 81uWxplDtB
 keystore.type = JCEKS
 ```
 
 **For production:**
 1. Replace the default self-signed certificate with a CA-signed certificate
 2. Change the default keystore passwords
-3. Use the **TLS Manager** web application (`http://<host>:8080/tls-manager/`) to manage certificates
+3. Use the **TLS Manager** web application (`https://<host>:8443/tls-manager/`) to manage certificates
 
 ### Connector-Level TLS
 
@@ -79,18 +79,22 @@ server.api.accesscontrolallowheaders = Content-Type
 ## Authentication and Access Control
 
 ### Password Policy
-Enforce strong passwords (see [User Management](User-Management)):
+Enforce strong passwords (see [User Management](User-Management)).
+
+All password policy properties default to `0` (disabled). To enforce a strong policy, configure values in `mirth.properties`:
 
 ```properties
-password.minlength = 8
-password.minupper = 1
-password.minlower = 1
-password.minnumeric = 1
-password.minspecial = 1
-password.retrylimit = 5
-password.lockoutperiod = 1
-password.expiration = 90
-password.reuselimit = 5
+password.minlength = 0
+password.minupper = 0
+password.minlower = 0
+password.minnumeric = 0
+password.minspecial = 0
+password.retrylimit = 0
+password.lockoutperiod = 0
+password.expiration = 0
+password.graceperiod = 0
+password.reuselimit = 0
+password.reuseperiod = 0
 ```
 
 ### Account Lockout
@@ -99,7 +103,7 @@ Configure automatic lockout after failed login attempts:
 - `password.lockoutperiod` - Hours until automatic unlock (0 = manual unlock only)
 
 ### Multi-Factor Authentication
-OIE supports extensible authentication through the `MultiFactorAuthenticationPlugin` interface.
+OIE supports extensible authentication through the `MultiFactorAuthenticationPlugin` abstract class, which extends `ServicePlugin`. After primary authentication succeeds, a registered MFA plugin can trigger secondary authentication via a client-side plugin.
 
 ### Role-Based Access Control (RBAC)
 The `rbac` extension provides role-based permissions for controlling which users can access specific channels and features.
