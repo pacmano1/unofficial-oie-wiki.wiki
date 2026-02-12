@@ -49,7 +49,6 @@ The installer requires administrator privileges and walks you through the follow
 1. **License Agreement** — review and accept the license
 2. **Preview Release Info** — notes about the current release
 3. **Installation Directory** — choose where to install
-4. **Component Selection** — select which components to install
 
 Default settings from `mirth.properties` are applied automatically; the installer does not prompt for database or port customization. Ports default to 8080 (HTTP) and 8443 (HTTPS). Runtime-created directories (e.g., `appdata/`) are retained across installs.
 
