@@ -7,7 +7,7 @@ This tutorial walks you through creating your first channel to receive, transfor
 ## Prerequisites
 
 - OIE Server is installed and running (see [Installation Guide](Installation-Guide))
-- A compatible Administrator launcher is installed (Ballista, Nextgen, or Bridgelink)
+- A compatible Administrator launcher is installed (such as [Ballista](https://github.com/OpenIntegrationEngine/ballista) or the NextGen Connect Administrator Launcher)
 
 ---
 
@@ -39,8 +39,8 @@ The source connector defines how messages enter the channel.
 1. Select the **Source** tab
 2. Set **Connector Type** to **TCP Listener**
 3. Configure:
-   - **Host:** `0.0.0.0` (listen on all interfaces)
-   - **Port:** `6661`
+   - **Local Address:** Select **All interfaces** (listens on `0.0.0.0`)
+   - **Local Port:** `6661`
    - **Transmission Mode:** MLLP (default for HL7)
 4. The source will now listen for incoming HL7 messages on port 6661
 
