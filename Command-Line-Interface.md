@@ -39,8 +39,9 @@ java -jar mirth-cli-launcher.jar -a https://host:8443 -u admin -p password
 | `-p <password>` | Password |
 | `-s <script>` | Execute a script file and exit |
 | `-v <version>` | Server version |
+| `-c <config file>` | Path to CLI config file (default: `conf/mirth-cli-config.properties`) |
 | `-h` | Show help |
-| `-d` | Enable debug output |
+| `-d` | Enable debug mode (prints stack traces on errors) |
 
 ---
 
@@ -84,6 +85,9 @@ channel enable id|"name"|*
 
 channel disable id|"name"|*
     Disables specified channel(s)
+
+channel rename id|"name" newname
+    Renames specified channel
 
 channel remove id|"name"|*
     Removes specified channel(s)
@@ -177,7 +181,7 @@ importmessages "path" id
 
 exportmessages "path/file-pattern" id [format] [pageSize]
     Exports all messages for a channel.
-    Formats: xml, xml-attach, raw, processedraw, transformed, encoded, response
+    Formats: xml, xml-attach, raw, processedraw, transformed, encoded, sent, response, responsetransformed, processedresponse
 ```
 
 ### Configuration Map
