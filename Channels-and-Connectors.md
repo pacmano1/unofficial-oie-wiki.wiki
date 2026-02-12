@@ -69,7 +69,7 @@ Each channel has four configurable scripts that run at specific points in the li
 | **Deploy Script** | Executes once immediately before the channel is deployed |
 | **Preprocessor Script** | Fires for each message, after the source connector receives it and after any attachment extraction, but before filtering and transformation begin. Used to modify the raw message. |
 | **Post Processor Script** | Fires for each message after the source and all destinations have finished (not counting asynchronous queue processing), but before the source connector sends its response. Has access to destination responses and can return a custom reply for the source to use. |
-| **Undeploy Script** | Executes once immediately before the channel is undeployed |
+| **Undeploy Script** | Executes once after the channel is undeployed |
 
 ---
 
@@ -157,7 +157,7 @@ See [Connector Reference](Connector-Reference) for detailed documentation on eac
 | Channel Reader | Internal channel-to-channel |
 | DICOM Listener | DICOM protocol |
 | Database Reader | JDBC polling |
-| File Reader | File/FTP/SFTP/S3/SMB |
+| File Reader | File/FTP/SFTP/S3/SMB/WebDAV |
 | HTTP Listener | HTTP/HTTPS |
 | JMS Listener | Java Message Service |
 | JavaScript Reader | Custom scripted source |
@@ -171,7 +171,7 @@ See [Connector Reference](Connector-Reference) for detailed documentation on eac
 | DICOM Sender | DICOM protocol |
 | Database Writer | JDBC insert/update |
 | Document Writer | PDF/RTF document generation |
-| File Writer | File/FTP/SFTP/S3/SMB |
+| File Writer | File/FTP/SFTP/S3/SMB/WebDAV |
 | HTTP Sender | HTTP/HTTPS |
 | JMS Sender | Java Message Service |
 | JavaScript Writer | Custom scripted destination |
