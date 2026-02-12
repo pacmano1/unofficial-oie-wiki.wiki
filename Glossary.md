@@ -29,7 +29,6 @@ Key terms and concepts used in OIE.
 | **E4X** | ECMAScript for XML; the XML syntax used in JavaScript transformers to access message fields |
 | **EDI** | Electronic Data Interchange; a standard for business document exchange |
 | **Extension** | A plugin that adds functionality to OIE (connectors, data types, plugins, etc.) |
-| **FHIR** | Fast Healthcare Interoperability Resources; a modern healthcare data exchange standard |
 | **Filter** | A set of rules that determine whether a message should be processed or rejected |
 | **Global Channel Map** | A key-value store shared across all messages within a specific channel |
 | **Global Map** | A key-value store shared across all channels on the server |
@@ -39,7 +38,7 @@ Key terms and concepts used in OIE.
 | **Message** | A discrete unit of data processed by a channel |
 | **Message Browser** | The UI for searching, viewing, and managing individual messages |
 | **Message Builder** | A transformer step type that sets a field in the outbound message |
-| **Message Storage Mode** | Controls how much message content is persisted (Development, Production, Raw, Metadata Only, Disabled) |
+| **Message Storage Mode** | Controls how much message content is persisted (Development, Production, Raw, Metadata, Disabled) |
 | **MLLP** | Minimum Lower Layer Protocol; the standard framing protocol for HL7 over TCP |
 | **NACK** | Negative Acknowledgment; indicates a message was received but could not be processed |
 | **NCPDP** | National Council for Prescription Drug Programs; a pharmacy transaction standard |
@@ -59,8 +58,8 @@ Key terms and concepts used in OIE.
 | **Tag** | A label applied to channels for organizational filtering |
 | **Template** | The content pattern used by a destination connector, supporting variable substitution |
 | **Transformer** | A chain of steps that modify message content as it passes through a connector |
-| **Transmission Mode** | The framing protocol used by TCP connectors (MLLP, Basic, Frame) |
+| **Transmission Mode** | The framing protocol used by TCP connectors (MLLP, Basic) |
 | **Undeploy** | Removing a channel from the engine so it stops processing messages |
-| **VM** | Virtual Machine connector; the internal channel-to-channel routing mechanism |
+| **VM** | The underlying connector protocol for channel-to-channel routing; exposed in the UI as Channel Reader (source) and Channel Writer (destination) |
 
 [Back to Home](Home)
