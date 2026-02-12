@@ -12,7 +12,7 @@ Variables stored in maps are referenced using the `${}` syntax:
 ${variableName}
 ```
 
-This pulls the value from the map lookup sequence (see [Variable Map Lookup Sequence](#variable-map-lookup-sequence) below).
+This pulls the value from the variable maps (see [Variable Map Priority](#variable-map-priority) below).
 
 ### Examples
 
@@ -64,14 +64,14 @@ Item: ${item}
 
 ---
 
-## Variable Map Lookup Sequence
+## Variable Map Priority
 
-When you reference `${variableName}`, OIE searches the following maps in order, returning the first match:
+When you reference `${variableName}`, OIE loads all variable maps into a single Velocity context. Maps loaded later overwrite earlier values for the same key, so later maps have higher priority. The effective priority from highest to lowest is:
 
-1. **Connector Map** - Variables scoped to the current connector
-2. **Channel Map** - Variables scoped to the current message across all connectors
-3. **Source Map** - Variables populated by the source connector (e.g., remote address)
-4. **Response Map** - Destination response data
+1. **Response Map** - Destination response data
+2. **Connector Map** - Variables scoped to the current connector
+3. **Channel Map** - Variables scoped to the current message across all connectors
+4. **Source Map** - Variables populated by the source connector (e.g., remote address, original filename)
 5. **Global Channel Map** - Variables shared across all messages in this channel
 6. **Global Map** - Variables shared across all channels
 7. **Configuration Map** - Server-wide key-value pairs from Settings
@@ -82,18 +82,36 @@ If no match is found, the literal string `${variableName}` is output.
 
 ## Standard Variables and Templates
 
-Several built-in variables are always available in destination templates:
+Several built-in variables are always available in Velocity templates:
+
+### Message Properties
 
 | Variable | Description |
 |---|---|
 | `${message.messageId}` | The current message ID |
 | `${message.encodedData}` | The encoded (outbound) message content |
-| `${message.rawData}` | The raw inbound message |
-| `${CHANNELID}` | The current channel's UUID |
-| `${CHANNELNAME}` | The current channel's name |
-| `${message.destinationName}` | The name of the current destination |
+| `${message.rawData}` | The raw inbound message content |
+| `${message.transformedData}` | The transformed message content |
+| `${message.channelId}` | The channel ID for this message |
+| `${message.channelName}` | The channel name for this message |
+| `${message.connectorName}` | The name of the current connector |
+| `${message.metaDataId}` | The metadata ID of the current connector |
+| `${channelId}` | The current channel's UUID |
+| `${channelName}` | The current channel's name |
 
-### Date Variables
+### Utility Variables
+
+| Variable | Description |
+|---|---|
+| `${date.get('yyyyMMdd')}` | Current date/time formatted with a Java `SimpleDateFormat` pattern |
+| `${DATE}` | Current timestamp formatted as `dd-MM-yy_HH-mm-ss.SS` |
+| `${COUNT}` | Auto-incrementing counter (increments each time it is referenced) |
+| `${UUID}` | A random UUID string |
+| `${SYSTIME}` | Current system time in milliseconds |
+| `${HASH}` | SHA-256 hash of the encoded message content (falls back to raw if encoded is unavailable) |
+| `${originalFilename}` | Original filename from the source connector (defaults to `<timestamp>.dat` if unset) |
+
+### Date Formatting Examples
 
 ```
 ${date.get('yyyyMMdd')}          → 20240101
@@ -108,7 +126,7 @@ ${date.get('yyyyMMddHHmmss')}   → 20240101120000
 | Location | Example |
 |---|---|
 | **Destination templates** | Message body content |
-| **File Writer directory/filename** | `/output/${CHANNELNAME}/${date.get('yyyyMMdd')}/` |
+| **File Writer directory/filename** | `/output/${channelName}/${date.get('yyyyMMdd')}/` |
 | **HTTP Sender URL** | `https://host/api/${patientId}` |
 | **HTTP headers/parameters** | Header values with dynamic content |
 | **Email subject/body** | SMTP sender fields |
