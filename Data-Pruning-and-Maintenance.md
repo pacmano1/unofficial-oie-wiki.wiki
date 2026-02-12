@@ -88,30 +88,9 @@ curl -k -X DELETE \
 
 ---
 
-## Database Maintenance
+## Database Tasks
 
-### Database Tasks
 The **Settings > Database Tasks** panel shows pending and completed database migration and maintenance tasks. Some tasks run automatically during server startup; others can be triggered manually.
-
-### Database-Specific Maintenance
-
-#### PostgreSQL
-```sql
--- Analyze tables for query optimization
-ANALYZE;
-
--- Reclaim storage (run during maintenance windows)
-VACUUM ANALYZE;
-```
-
-#### MySQL
-```sql
--- Optimize message tables
-OPTIMIZE TABLE d_m1, d_mc1, d_mm1, d_ma1;
-```
-
-#### Derby (Embedded)
-Derby compacts automatically, but for heavily used instances consider migrating to PostgreSQL or MySQL.
 
 ---
 
