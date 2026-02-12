@@ -40,7 +40,7 @@ Before building, identify:
 
 ## The msg and tmp Objects
 
-When a message enters a filter or transformer, it is serialized into an internal representation stored in the variable **msg**. Depending on the data type, `msg` may be an E4X XML object, a JavaScript object, or a Java String.
+When a message enters a filter or transformer, it is parsed into a JavaScript variable called **msg**. Depending on the data type, `msg` may be an E4X XML object (for XML-based data types like HL7 v2.x), a JavaScript object (for JSON), or a Java String (for raw data types).
 
 The **tmp** variable is similar to `msg`, except it represents the outbound template rather than the inbound message. It is only available in the transformer when an outbound template is configured. Use `tmp` when you want to convert a message from one format to another (e.g. HL7 v2.x to JSON) or selectively include pieces of the inbound message in the outbound message.
 
@@ -114,7 +114,7 @@ if (gender === 'M') {
 
 ### Destination Set Filter Step
 
-A source transformer step that controls which destinations receive the message. Instead of using individual destination filters (which still store filtered message data to the database), Destination Set Filtering removes destinations from processing entirely — no message data is stored and filtered destinations do not appear in the message browser.
+A source transformer step that controls which destinations receive the message. Destination Set Filtering removes destinations from processing entirely for the current message. Note that this does not mark the source message as filtered.
 
 | Field | Description |
 |---|---|
@@ -212,7 +212,7 @@ return;
 ```
 
 ### Undeploy Script
-Runs once right before a channel is undeployed. Use it to clean up any resources initialized in the deploy script.
+Runs once after a channel is undeployed. Use it to clean up any resources initialized in the deploy script.
 
 ```javascript
 // Log that the channel is shutting down
@@ -225,9 +225,11 @@ logger.info('Channel undeploying');
 
 The source connector's **Response** dropdown controls what is sent back to the originating system. Options include:
 
-- **Auto-generate** — OIE creates a response based on the source connector's inbound data type (e.g. an HL7 ACK/NACK based on the processing outcome)
 - **None** — No response is returned
-- **Postprocessor Destination** — Returns a custom response set in the postprocessor via the response map
+- **Auto-generate (Before processing)** — OIE auto-generates a response from the inbound data type immediately, with a SENT status
+- **Auto-generate (After source transformer)** — OIE auto-generates a response from the inbound data type after the source filter/transformer runs
+- **Auto-generate (Destinations completed)** — OIE auto-generates a response from the inbound data type after all destinations complete, reflecting overall processing status
+- **Postprocessor** — Returns a custom response set in the postprocessor via the response map
 - **A specific destination** — Returns the response payload received from that destination (e.g. an ACK from a downstream system)
 
 ---
@@ -243,10 +245,10 @@ The source connector's **Response** dropdown controls what is sent back to the o
 6. Check the Message Browser for results
 
 ### Debug Mode
-Deploy a channel in **Debug Mode** to step through transformer and filter execution.
+Deploy a channel in **Debug Mode** to enable breakpoints and step through channel scripts, including deploy/undeploy scripts, preprocessor/postprocessor, source and destination filter/transformers, destination connector scripts, and response transformers.
 
 ### Message Storage
-Set **Message Storage** to **Development** during testing to capture all content types. Switch to **Production** or **Raw** for production deployments to reduce storage.
+Set **Message Storage** to **Development** during testing to capture all content types. Switch to **Production**, **Raw**, **Metadata**, or **Disabled** for production deployments to reduce storage.
 
 ---
 
