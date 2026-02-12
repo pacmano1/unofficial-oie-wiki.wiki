@@ -28,7 +28,8 @@ Each channel can have its own pruning settings configured in the channel propert
 |---|---|
 | **Prune metadata older than N days** | Remove message metadata after this many days |
 | **Prune content older than N days** | Remove message content (but keep metadata) after this many days |
-| **Archive before pruning** | Write messages to archive before deletion |
+| **Archive before pruning** | Write messages to archive before deletion (enabled by default) |
+| **Prune errored messages** | Include errored messages in pruning (disabled by default; errored messages are otherwise skipped) |
 
 ### Pruning Strategy
 
@@ -48,11 +49,11 @@ Message storage settings work together with pruning to control data volume:
 
 | Mode | What's Stored | Pruning Impact |
 |---|---|---|
-| **Development** | All content types including intermediate processing states | Largest storage footprint |
-| **Production** | Everything except processed raw, transformed, and processed response content | Moderate storage |
-| **Raw** | Only raw content | Smaller storage |
-| **Metadata** | Only metadata, no message content | Minimal storage |
-| **Disabled** | Nothing | No pruning needed |
+| **Development** | All content types (raw, transformed, encoded, sent, response, maps, etc.) | Largest storage footprint |
+| **Production** | Raw, encoded, sent, response, and maps (excludes processed raw, transformed, response transformed, and processed response) | Moderate storage |
+| **Raw** | Only raw content and custom metadata (no maps, encoded, sent, or response content; message recovery disabled) | Smaller storage |
+| **Metadata** | Only metadata, no message content or maps (message recovery disabled) | Minimal storage |
+| **Disabled** | Nothing stored | No pruning needed |
 
 Set storage mode per-channel in the channel properties.
 
@@ -78,10 +79,12 @@ resetstats [lifetime]
 ```bash
 # Remove all messages for a specific channel
 curl -k -X DELETE \
-  -H "X-Requested-With: OIE" \
+  -H "X-Requested-With: OpenIntegrationEngine" \
   -u admin:admin \
   "https://localhost:8443/api/channels/{channelId}/messages/_removeAll"
 ```
+
+> The `X-Requested-With` header is required on all API requests. Any non-empty value is accepted.
 
 ---
 
@@ -127,8 +130,10 @@ Derby compacts automatically, but for heavily used instances consider migrating 
 
 When archiving is enabled, the Data Pruner exports messages before deleting them:
 
-- Messages are written to files in a configurable archive directory
-- Archive format is XML
+- Individual messages are serialized as XML files
+- Files can optionally be bundled into compressed archives (ZIP, TAR, etc. via Apache Commons Compress)
+- The archive directory, file pattern, and compression format are all configurable
+- Attachment inclusion is optional (disabled by default)
 - Archives can be re-imported if needed
 
 Configure archiving in the Data Pruner settings panel.
