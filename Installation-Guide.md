@@ -44,7 +44,14 @@ Installers are available with or without a bundled JRE (Zulu 17). Using an insta
 
 Download the latest release from the [Releases page](https://github.com/OpenIntegrationEngine/engine/releases).
 
-During installation, you will be prompted to select a destination directory.
+The installer requires administrator privileges and walks you through the following steps:
+
+1. **License Agreement** — review and accept the license
+2. **Preview Release Info** — notes about the current release
+3. **Installation Directory** — choose where to install
+4. **Component Selection** — select which components to install
+
+Default settings from `mirth.properties` are applied automatically; the installer does not prompt for database or port customization. Ports default to 8080 (HTTP) and 8443 (HTTPS). Runtime-created directories (e.g., `appdata/`) are retained across installs.
 
 ### 2. Command-Line Installation (Headless)
 
@@ -102,17 +109,17 @@ OIE_HOME/
 │   └── javadocs/           # API javadocs
 ├── extensions/             # Plugins and connector extensions
 ├── logs/                   # Server log files
-├── manager-lib/            # Server Manager libraries
 ├── public_html/            # Web server root
 ├── public_api_html/        # REST API documentation
 ├── server-launcher-lib/    # Launcher support libraries
 ├── server-lib/             # Server libraries
 ├── webapps/                # Web applications
 ├── mirth-server-launcher.jar   # Server launcher JAR
-├── mirth-manager-launcher.jar  # Manager launcher JAR
 ├── mirth-cli-launcher.jar      # CLI launcher JAR
-├── oieserver               # Server launcher script (Linux/macOS)
+├── oiecommand              # CLI launcher executable
+├── oieserver               # Server launcher (console mode)
 ├── oieserver.ps1           # Server launcher script (Windows PowerShell)
+├── oieservice              # Service launcher (registered as OS service)
 ├── oieserver.vmoptions     # JVM options for the server (console mode)
 └── oieservice.vmoptions    # JVM options for the server (service mode)
 ```
@@ -133,7 +140,7 @@ Or use the Windows Services console (`services.msc`).
 
 **Linux:**
 ```bash
-sudo /etc/init.d/mcservice start
+sudo systemctl start oieservice
 ```
 
 **macOS:**
