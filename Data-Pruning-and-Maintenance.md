@@ -15,10 +15,14 @@ Navigate to **Settings > Data Pruner** in the Administrator.
 
 | Setting | Description |
 |---|---|
-| **Enabled** | Enable/disable the data pruner |
-| **Pruning Schedule** | Cron expression or interval for when pruning runs |
-| **Block Size** | Number of messages processed per batch |
-| **Archiving** | Enable message archiving before pruning |
+| **Enabled** | Enable/disable the data pruner (disabled by default) |
+| **Pruning Schedule** | Interval, daily time, or cron expression for when pruning runs |
+| **Pruning Block Size** | Number of messages processed per pruning batch (default 1000; range 50–10000) |
+| **Archiving Enabled** | Enable message archiving before pruning (disabled by default) |
+| **Archiver Block Size** | Number of messages per archiver batch (default 50; max 1000) |
+| **Include Attachments** | Include message attachments in archives (disabled by default) |
+| **Prune Events** | Enable pruning of server events |
+| **Max Event Age** | Maximum age of events to retain when event pruning is enabled |
 
 ### Per-Channel Pruning
 
@@ -29,13 +33,13 @@ Each channel can have its own pruning settings configured in the channel propert
 | **Prune metadata older than N days** | Remove message metadata after this many days |
 | **Prune content older than N days** | Remove message content (but keep metadata) after this many days |
 | **Archive before pruning** | Write messages to archive before deletion (enabled by default) |
-| **Prune errored messages** | Include errored messages in pruning (disabled by default; errored messages are otherwise skipped) |
+| **Prune errored messages** | Include errored messages in pruning (disabled by default; by default messages with ERROR, QUEUED, or PENDING status are skipped) |
 
 ### Pruning Strategy
 
 The pruner operates in two phases:
-1. **Content Pruning** - Removes message content (raw, transformed, encoded, etc.) while preserving metadata
-2. **Metadata Pruning** - Removes message metadata (and any remaining content)
+1. **Metadata Pruning** - Removes entire messages (metadata, content, custom metadata, attachments, and connector messages) older than the metadata retention period
+2. **Content Pruning** - Removes only message content and attachments while preserving metadata, for messages older than the content retention period but newer than the metadata retention period
 
 This allows you to keep lightweight metadata longer than full content. For example:
 - Keep content for 7 days (for troubleshooting)
@@ -51,8 +55,8 @@ Message storage settings work together with pruning to control data volume:
 |---|---|---|
 | **Development** | All content types (raw, transformed, encoded, sent, response, maps, etc.) | Largest storage footprint |
 | **Production** | Raw, encoded, sent, response, and maps (excludes processed raw, transformed, response transformed, and processed response) | Moderate storage |
-| **Raw** | Only raw content and custom metadata (no maps, encoded, sent, or response content; message recovery disabled) | Smaller storage |
-| **Metadata** | Only metadata, no message content or maps (message recovery disabled) | Minimal storage |
+| **Raw** | Only raw content (no maps, encoded, sent, or response content; message recovery and durability disabled) | Smaller storage |
+| **Metadata** | Only custom metadata and attachments, no message content or maps (message recovery disabled) | Minimal storage |
 | **Disabled** | Nothing stored | No pruning needed |
 
 Set storage mode per-channel in the channel properties.
@@ -90,7 +94,7 @@ curl -k -X DELETE \
 
 ## Database Tasks
 
-The **Settings > Database Tasks** panel shows pending and completed database migration and maintenance tasks. Some tasks run automatically during server startup; others can be triggered manually.
+The **Settings > Database Tasks** panel shows available database cleanup or optimization tasks. Tasks appear when applicable conditions are detected (e.g., legacy tables exist that can be removed). Each task can be triggered manually from the panel.
 
 ---
 
@@ -113,7 +117,7 @@ When archiving is enabled, the Data Pruner exports messages before deleting them
 - Files can optionally be bundled into compressed archives (ZIP, TAR, etc. via Apache Commons Compress)
 - The archive directory, file pattern, and compression format are all configurable
 - Attachment inclusion is optional (disabled by default)
-- Archives can be re-imported if needed
+- Archives can be extracted back to the filesystem, but there is no built-in re-import to the database
 
 Configure archiving in the Data Pruner settings panel.
 
@@ -123,7 +127,7 @@ Configure archiving in the Data Pruner settings panel.
 
 Keep an eye on:
 - **Total database size** on disk
-- **Per-channel message counts** in the Dashboard
+- **Per-channel message counts** in the Administrator
 - **Queue depths** for destinations
 - **Error counts** (errored messages are retained until pruned)
 
