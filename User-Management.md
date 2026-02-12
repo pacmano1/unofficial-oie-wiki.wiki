@@ -13,7 +13,7 @@ Every new OIE installation ships with a single administrator account:
 | **Username** | `admin` |
 | **Password** | `admin` |
 
-> **WARNING:** Change the default password immediately on your first login. OIE prompts you to do this automatically.
+> **WARNING:** Change the default password immediately on your first login. OIE displays a welcome dialog on first login that gives you the option to change it.
 
 ---
 
@@ -114,11 +114,10 @@ password.reuselimit = 5
 
 ## First Login
 
-When you log in for the first time after a fresh installation, OIE presents a setup dialog that asks you to:
+When you log in for the first time after a fresh installation, OIE presents a welcome dialog that lets you:
 
-1. Change the default admin password
-2. Optionally configure initial server settings
-3. Optionally register the installation
+1. Customize your user account information (first name, last name, email, etc.)
+2. Optionally change the default admin password
 
 ---
 
