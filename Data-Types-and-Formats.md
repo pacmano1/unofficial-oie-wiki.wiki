@@ -36,8 +36,6 @@ The properties available for a given data type depend on two factors: whether it
 | **Raw** | A pass-through data type for arbitrary content. The `msg` and `tmp` variables are plain Java Strings. No conversion is performed in either direction. |
 | **XML** | Generic XML. Like HL7 v3.x, the wire format matches the internal representation, so no conversion is needed. Has a namespace-stripping option. |
 
-Additional data types are available as commercial extensions (e.g., ASTM E1394).
-
 ---
 
 ## Internal Representation
@@ -68,7 +66,7 @@ The engine handles all format conversions automatically at each boundary.
 
 ### HL7 v2.x Properties
 
-**Serialization / Template Serialization / Deserialization:**
+**Serialization / Template Serialization:**
 
 | Property | Default | Description |
 |---|---|---|
@@ -76,19 +74,31 @@ The engine handles all format conversions automatically at each boundary.
 | Parse Subcomponents | Enabled | Handle subcomponents (non-strict parser only) |
 | Use Strict Parser | Disabled | Use the HL7 specification-based parser instead of the simplified non-strict parser |
 | Validate in Strict Parser | Disabled | Enforce HL7 specification rules during parsing (strict parser only) |
-| Strip Namespaces | Enabled | Remove namespace declarations from the XML output (strict parser only) |
+| Strip Namespaces | Disabled | Remove namespace declarations from the XML output (strict parser only) |
 | Segment Delimiter | `\r` | Character(s) expected between segments in the raw message |
 | Convert Line Breaks | Enabled | Normalize all line break styles (CRLF, CR, LF) to the configured segment delimiter |
+
+**Deserialization:**
+
+| Property | Default | Description |
+|---|---|---|
+| Use Strict Parser | Disabled | Use the HL7 specification-based parser |
+| Validate in Strict Parser | Disabled | Enforce HL7 specification rules during parsing (strict parser only) |
+| Segment Delimiter | `\r` | Delimiter character(s) placed after each segment in the output |
 
 **Response Generation:**
 
 | Property | Default | Description |
 |---|---|---|
+| Segment Delimiter | `\r` | Delimiter character(s) used after each segment in the generated ACK |
 | Successful ACK Code | AA | Code placed in the ACK when processing succeeds |
+| Successful ACK Message | *(empty)* | Message text placed in the ACK when processing succeeds |
 | Error ACK Code | AE | Code placed in the ACK when an error occurs |
+| Error ACK Message | An Error Occurred Processing Message. | Message text placed in the ACK when an error occurs |
 | Rejected ACK Code | AR | Code placed in the ACK when the message is filtered |
+| Rejected ACK Message | Message Rejected. | Message text placed in the ACK when the message is filtered |
+| MSH-15 ACK Accept | Disabled | Check MSH-15 to control whether/when to acknowledge |
 | Date Format | yyyyMMddHHmmss.SSS | Format string for timestamps in generated ACKs |
-| MSH-15 ACK Accept | Disabled | Consult MSH-15 to decide whether/when to acknowledge |
 
 **Response Validation:**
 
@@ -98,10 +108,12 @@ The engine handles all format conversions automatically at each boundary.
 | Error ACK Codes | AE,CE | Codes that indicate an error on the receiving end (message marked ERROR) |
 | Rejected ACK Codes | AR,CR | Codes that indicate rejection (message marked ERROR) |
 | Validate Message Control Id | Enabled | Confirm that MSA-2 in the response matches the original message control ID |
+| Original Message Control Id | Destination Encoded | Source of the original message control ID for validation. Choose Destination Encoded (from MSH-10 of destination encoded content) or Map Variable. |
+| Original Id Map Variable | *(empty)* | Variable name in the connector map or channel map to read the original message control ID from (only used when Original Message Control Id is set to Map Variable) |
 
 ### Delimited Text Properties
 
-**Serialization / Template Serialization / Deserialization:**
+**Serialization / Template Serialization:**
 
 | Property | Default | Description |
 |---|---|---|
@@ -109,12 +121,26 @@ The engine handles all format conversions automatically at each boundary.
 | Record Delimiter | `\n` | Separator between records |
 | Column Widths | | Comma-separated fixed widths (leave blank for delimiter-based parsing) |
 | Quote Token | `"` | Character(s) used to wrap column values that contain special characters |
-| Escape Token | `\` | Character(s) used to escape quote tokens within quoted values |
+| Double Quote Escaping | Enabled | Treat two consecutive quote tokens as an embedded quote. Disable to use the Escape Token instead. |
+| Escape Token | `\` | Character(s) used to escape quote tokens (only takes effect when Double Quote Escaping is disabled) |
 | Column Names | | Comma-separated custom names (defaults to column1, column2, etc.) |
+| Numbered Rows | Disabled | Number each row in the XML representation |
+| Ignore Carriage Returns | Enabled | Skip over carriage return (`\r`) characters without processing them |
+
+**Deserialization:**
+
+| Property | Default | Description |
+|---|---|---|
+| Column Delimiter | `,` | Separator between columns |
+| Record Delimiter | `\n` | Separator between records |
+| Column Widths | | Comma-separated fixed widths (leave blank for delimiter-based parsing) |
+| Quote Token | `"` | Character(s) used to wrap column values that contain special characters |
+| Double Quote Escaping | Enabled | Treat two consecutive quote tokens as an embedded quote. Disable to use the Escape Token instead. |
+| Escape Token | `\` | Character(s) used to escape quote tokens (only takes effect when Double Quote Escaping is disabled) |
 
 ### EDI / X12 Properties
 
-**Serialization / Template Serialization / Deserialization:**
+**Serialization / Template Serialization:**
 
 | Property | Default | Description |
 |---|---|---|
@@ -125,14 +151,22 @@ The engine handles all format conversions automatically at each boundary.
 
 ### NCPDP Properties
 
-**Serialization / Template Serialization / Deserialization:**
+**Serialization / Template Serialization:**
 
 | Property | Default | Description |
 |---|---|---|
 | Field Delimiter | 0x1C | Separator between fields |
 | Group Delimiter | 0x1D | Separator between groups |
 | Segment Delimiter | 0x1E | Separator between segments |
-| Use Strict Validation | Disabled | Check the message against the NCPDP schema (deserialization only) |
+
+**Deserialization:**
+
+| Property | Default | Description |
+|---|---|---|
+| Field Delimiter | 0x1C | Separator between fields |
+| Group Delimiter | 0x1D | Separator between groups |
+| Segment Delimiter | 0x1E | Separator between segments |
+| Use Strict Validation | Disabled | Check the message against the NCPDP schema |
 
 ### XML Properties
 
@@ -148,7 +182,7 @@ The engine handles all format conversions automatically at each boundary.
 
 | Property | Default | Description |
 |---|---|---|
-| Strip Namespaces | Enabled | Remove namespace declarations from the XML |
+| Strip Namespaces | Disabled | Remove namespace declarations from the XML |
 
 ---
 
