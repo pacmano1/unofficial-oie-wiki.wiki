@@ -15,7 +15,7 @@ The most common connector for HL7 messaging over TCP using the MLLP (Minimum Low
 |---|---|
 | **Host** | IP address to bind to (`0.0.0.0` for all interfaces) |
 | **Port** | Listening port |
-| **Transmission Mode** | MLLP, Basic, or Frame mode |
+| **Transmission Mode** | MLLP or Basic mode |
 | **Receive Timeout** | Milliseconds to wait for a complete message |
 | **Max Connections** | Maximum concurrent connections |
 | **Keep Connection Open** | Persist connections between messages |
@@ -26,7 +26,7 @@ The most common connector for HL7 messaging over TCP using the MLLP (Minimum Low
 |---|---|
 | **Host** | Remote host address |
 | **Port** | Remote port |
-| **Transmission Mode** | MLLP, Basic, or Frame mode |
+| **Transmission Mode** | MLLP or Basic mode |
 | **Send Timeout** | Connection and send timeout |
 | **Keep Connection Open** | Reuse connections |
 | **Queue on Response Timeout** | Queue message if no response received |
@@ -35,9 +35,8 @@ The most common connector for HL7 messaging over TCP using the MLLP (Minimum Low
 ### Transmission Modes
 | Mode | Description |
 |---|---|
-| **MLLP** | Standard HL7 framing with start byte (`0x0B`), end bytes (`0x1C 0x0D`) |
+| **MLLP** | Standard HL7 framing with start byte (`0x0B`), end bytes (`0x1C 0x0D`). Supports MLLPv2 with configurable ACK/NAK bytes. |
 | **Basic** | Configurable start/end bytes |
-| **Frame** | Length-prefix framing |
 
 ---
 
@@ -53,7 +52,7 @@ The most common connector for HL7 messaging over TCP using the MLLP (Minimum Low
 | **Context Path** | URL path to listen on (e.g., `/api/messages`) |
 | **Content Type** | Expected request content type |
 | **Response Content Type** | Content type of the response |
-| **HTTP Authentication** | None, Basic, Digest, JavaScript, OAuth2 |
+| **HTTP Authentication** | None, Basic, Digest, JavaScript, Custom, OAuth 2.0 Token Verification |
 | **Response Status Code** | HTTP status code to return |
 
 ### HTTP Sender (Destination)
@@ -64,27 +63,28 @@ The most common connector for HL7 messaging over TCP using the MLLP (Minimum Low
 | **Headers** | Custom HTTP headers |
 | **Parameters** | Query/form parameters |
 | **Content Type** | Request body content type |
-| **Authentication** | None, Basic, Digest, OAuth2 |
+| **Authentication** | None, Basic, Digest |
 | **Template** | Request body content |
 | **Multipart** | Send as multipart/form-data |
 
-### HTTP Authentication Plugin
+### HTTP Authentication Plugin (Listener only)
 Supports configurable authentication methods:
 - **Basic** - Username/password
 - **Digest** - Digest authentication
 - **JavaScript** - Custom authentication logic
-- **OAuth 2.0** - Token-based authentication
+- **Custom** - Custom Java class authentication
+- **OAuth 2.0 Token Verification** - Validates incoming OAuth 2.0 tokens
 
 ---
 
-## File / FTP / SFTP / S3 / SMB
+## File / FTP / SFTP / S3 / SMB / WebDAV
 
 **Source:** File Reader | **Destination:** File Writer
 
 ### File Reader (Source)
 | Setting | Description |
 |---|---|
-| **Method** | File, FTP, SFTP, S3, SMB |
+| **Method** | File, FTP, SFTP, S3, SMB, WebDAV |
 | **Directory** | Source directory path |
 | **File Name Filter** | Filename pattern (wildcard or regex) |
 | **Polling Frequency** | How often to check for new files |
@@ -96,7 +96,7 @@ Supports configurable authentication methods:
 ### File Writer (Destination)
 | Setting | Description |
 |---|---|
-| **Method** | File, FTP, SFTP, S3, SMB |
+| **Method** | File, FTP, SFTP, S3, SMB, WebDAV |
 | **Directory** | Target directory path |
 | **File Name** | Output filename (supports variables) |
 | **File Exists** | Overwrite, append, or error |
@@ -145,6 +145,7 @@ Each row returned by the query becomes an individual message.
 | Oracle | `oracle.jdbc.driver.OracleDriver` |
 | SQL Server (jTDS) | `net.sourceforge.jtds.jdbc.Driver` |
 | Microsoft SQL Server | `com.microsoft.sqlserver.jdbc.SQLServerDriver` |
+| SQLite | `org.sqlite.JDBC` |
 
 ---
 
@@ -188,7 +189,7 @@ Auto-generates a WSDL endpoint.
 | **Service / Port** | WSDL service and port to invoke |
 | **Operation** | SOAP operation to call |
 | **SOAP Envelope** | Full SOAP XML envelope template |
-| **Authentication** | HTTP Basic or WS-Security |
+| **Authentication** | HTTP Basic |
 
 ---
 
@@ -205,7 +206,7 @@ Auto-generates a WSDL endpoint.
 | **JNDI Properties** | Initial context factory and provider URL |
 | **Durable** | Durable topic subscription (listener only) |
 
-Supports any JMS 1.1 or 2.0 compatible provider (ActiveMQ, RabbitMQ JMS, IBM MQ, etc.).
+Supports JMS-compatible providers (ActiveMQ, RabbitMQ JMS, IBM MQ, etc.).
 
 ---
 
@@ -237,7 +238,7 @@ Write a script that handles message delivery. Useful for:
 |---|---|
 | **SMTP Host** | Mail server hostname |
 | **SMTP Port** | Mail server port |
-| **Encryption** | None, STARTTLS, SSL/TLS |
+| **Encryption** | None, STARTTLS, SSL |
 | **Username / Password** | SMTP authentication credentials |
 | **From** | Sender email address |
 | **To / CC / BCC** | Recipient addresses |
@@ -258,7 +259,7 @@ For medical imaging workflows using the DICOM protocol.
 |---|---|
 | **Host / Port** | Listening address |
 | **AE Title** | Application Entity title |
-| **Accepted SOP Classes** | Supported DICOM SOP classes |
+| **TLS** | TLS encryption settings |
 
 ### DICOM Sender (Destination)
 | Setting | Description |
