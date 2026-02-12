@@ -8,7 +8,6 @@ Welcome to the **Open Integration Engine (OIE)** documentation wiki. OIE is an o
 
 ### Setup
 - [Installation Guide](Installation-Guide) - System requirements, installation methods, and initial setup
-- [Server Manager](Server-Manager) - Managing the OIE server service
 - [Server Configuration](Server-Configuration) - Configure ports, database, TLS, and more
 - [Database Support](Database-Support) - Supported databases and configuration
 

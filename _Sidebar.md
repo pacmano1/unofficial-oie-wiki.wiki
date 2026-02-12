@@ -4,7 +4,6 @@
 
 **Setup**
 - [Installation Guide](Installation-Guide)
-- [Server Manager](Server-Manager)
 - [Server Configuration](Server-Configuration)
 - [Database Support](Database-Support)
 

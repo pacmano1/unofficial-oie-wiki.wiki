@@ -53,7 +53,7 @@ If possible, test the upgrade in a staging environment first:
 
 The platform installer supports in-place upgrades:
 
-1. Exit and stop the **Administrator**, **Server Manager**, and **server service/daemon** before proceeding
+1. Exit and stop the **Administrator** and **server service/daemon** before proceeding
 2. Run the new version installer, choosing the update option
 3. Point it to the existing installation directory
 4. The installer preserves your `appdata/`, `conf/`, `custom-lib/`, and other user data
@@ -65,7 +65,7 @@ The platform installer supports in-place upgrades:
 
 For archive-based installations (ZIP/TAR.GZ):
 
-1. Exit and stop the **Administrator**, **Server Manager**, and **server service/daemon**
+1. Exit and stop the **Administrator** and **server service/daemon**
 2. Back up the entire installation directory
 3. Extract the new version to a temporary location
 4. Copy your existing `conf/mirth.properties` to the new installation

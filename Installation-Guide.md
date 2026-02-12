@@ -98,7 +98,6 @@ OIE_HOME/
 │   └── javadocs/         # API javadocs
 ├── extensions/           # Plugins and connector extensions
 ├── logs/                 # Server log files
-├── manager-lib/          # Server Manager libraries
 ├── public_html/          # Web server root
 ├── server-lib/           # Server libraries
 ├── webapps/              # Web applications
