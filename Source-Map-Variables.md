@@ -97,6 +97,15 @@ These variables are populated in the `connectorMap` after a destination connecto
 | `responseStatusCode` | HTTP response status code |
 | `responseHeaders` | Map of response headers |
 
+### TCP Sender (Server Mode)
+| Variable | Description |
+|---|---|
+| `localAddress` | Local IP address of the server socket |
+| `localPort` | Local port of the server socket |
+| `numberOfClients` | Total number of connected clients |
+| `successfulSends` | Count of successful message sends |
+| `allResponses` | List of Response objects from each connected client |
+
 ---
 
 ## Accessing Map Variables
