@@ -98,14 +98,14 @@ database.url = jdbc:derby:${dir.appdata}/mirthdb;create=true
 database.username =
 database.password =
 
-# Connection pool type (HikariCP or DBCP)
-database.pool = HikariCP
+# Connection pool type (default: HikariCP; alternative: DBCP)
+# database.pool = HikariCP
 
 # Maximum number of connections for the messaging engine pool
 database.max-connections = 20
 
-# Connection pool test query
-database.test-query = SELECT 1
+# Connection pool test query (no default; used by the connection pool for validation)
+# database.test-query = SELECT 1
 
 # Retry configuration on startup
 database.connection.maxretry = 2
@@ -216,8 +216,8 @@ server.api.sessionmaxinactiveinterval = 259200
 
 ```properties
 # Rhino JavaScript language version
-# Valid values: ES6, DEFAULT, 1.0-1.8
-rhino.languageversion = ES6
+# Valid values: es6, default, 1.0-1.8
+rhino.languageversion = es6
 
 # Rhino optimization level (-1 = interpretive, 0-9 = compiled with increasing optimization)
 # -1 is less efficient but allows very large/complex scripts to compile
@@ -232,8 +232,8 @@ rhino.optimizationlevel = -1
 # Default maximum heap size for the Administrator client (not the server)
 administrator.maxheapsize = 512m
 
-# Heap size options shown on the launch page
-administrator.maxheapsizeoptions = 256m,512m,1g,2g
+# Heap size options shown on the launch page (default: 256m,512m,1g,2g)
+# administrator.maxheapsizeoptions = 256m,512m,1g,2g
 ```
 
 ---
@@ -247,8 +247,8 @@ dir.appdata = appdata
 # Temp data directory
 dir.tempdata = ${dir.appdata}/temp
 
-# Configuration map storage: file or database
-configurationmap.location = file
+# Configuration map storage: file or database (default: file)
+# configurationmap.location = file
 
 # Configuration map file path (when location = file)
 configurationmap.path = ${dir.appdata}/configuration.properties
@@ -318,16 +318,17 @@ The `appdata/` directory contains runtime files:
 JVM settings are configured in `oieserver.vmoptions`:
 
 ```
-# Set heap size
--Xms256m
--Xmx512m
+# Set max heap size (default: 256m, set in conf/base_includes.vmoptions)
+-Xmx256m
 
 # Custom Java path (alternative to OIE_JAVA_PATH environment variable)
 # -java-cmd /path/to/java
 ```
 
+The `oieserver.vmoptions` file itself contains only `-include-options` directives that load the files below. Custom JVM settings should be added to `conf/custom.vmoptions`.
+
 Additional JVM options files:
-- `conf/base_includes.vmoptions` - Base JVM module options
+- `conf/base_includes.vmoptions` - Base JVM settings (heap size, headless mode)
 - `conf/default_modules.vmoptions` - Default module inclusions
 - `conf/custom.vmoptions` - User-defined custom JVM options
 
