@@ -1,6 +1,6 @@
 # Architecture Overview
 
-The Open Integration Engine (OIE) is an open source standards-based healthcare integration engine that enables interoperability between two systems by accepting incoming information packets, called messages, and processing them according to rules you provide. It speeds message routing, filtering, and transformation between health-info systems over various messaging protocols (e.g., HL7, X12, EDI, DICOM, XML).
+The Open Integration Engine (OIE) is an open source standards-based healthcare integration engine that enables interoperability between two systems by accepting incoming information packets, called messages, and processing them according to rules you provide. It speeds message routing, filtering, and transformation between health-info systems using various message formats (e.g., HL7, X12, EDI, DICOM, XML).
 
 ---
 
@@ -24,7 +24,7 @@ Each channel has general properties including a unique ID, name, and description
 
 A channel consists of multiple **connectors**:
 
-- **Source Connector** — Gets data into OIE from an external system. Every channel has exactly one source connector. Source connectors may also include a **source queue** (enabling store-and-forward behavior), a **batch processor** (to split incoming data into multiple messages), a **response selector** (to choose which response to return), and a **max processing threads** setting (to control concurrent processing).
+- **Source Connector** — Gets data into OIE from an external system. Every channel has exactly one source connector. Source connectors may also include a **source queue** (when ON, messages are queued and a response is sent immediately before processing completes), a **batch processor** (to split incoming data into multiple messages), a **response selector** (to choose which response to return), and a **max processing threads** setting (to control concurrent processing).
 - **Destination Connectors** — Sends data out to external systems. A channel has at least one, and may have multiple destination connectors. Each destination has an **enabled** flag and a **wait for previous destination** setting that determines its chain membership. Destinations also include a **response transformer** for processing responses received from external systems.
 
 For example, you may receive data over HTTP, then write it out to a file **and** insert pieces of it into a database.
@@ -172,7 +172,7 @@ Four special scripts are associated with each channel:
 
 ## Administration Interfaces
 
-- **Administrator** — A Java Swing desktop client for managing channels, viewing messages, configuring settings, and monitoring the system. Connects to the server over HTTPS using a RESTful API. Requires a compatible launcher (Ballista, Nextgen, or Bridgelink).
+- **Administrator** — A Java Swing desktop client for managing channels, viewing messages, configuring settings, and monitoring the system. Connects to the server over HTTPS using a RESTful API. Requires a compatible launcher such as Ballista or the NextGen Connect Administrator Launcher (MCAL).
 - **Command Line Interface (CLI)** — A terminal-based client for scripting and headless administration. Uses the same REST API as the Administrator.
 
 ---
