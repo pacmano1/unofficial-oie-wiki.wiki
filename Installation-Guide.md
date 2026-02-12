@@ -5,11 +5,10 @@
 ### Minimum Requirements
 | Component | Requirement |
 |---|---|
-| **Java** | JDK 17 or later (Oracle JDK/JRE or OpenJDK distributions) |
-| **Processor** | x86 or x86_64 processor |
-| **RAM** | 512 MB minimum (1 GB+ recommended) |
-| **Disk** | 500 MB for installation; additional for message storage |
-| **OS** | Windows, Linux (RPM/DEB), macOS |
+| **Java** | JDK 17 or later (OpenJDK distributions such as Zulu, Temurin, etc.) |
+| **Processor** | x86_64 or ARM |
+| **RAM** | 256 MB default heap (`-Xmx256m`); increase for production workloads |
+| **OS** | Windows, Linux, macOS |
 
 ### Supported Databases
 
@@ -21,7 +20,8 @@ All database access is JDBC-based.
 | **PostgreSQL** | Production-ready. |
 | **MySQL** | Production-ready. |
 | **Oracle** | Production-ready. |
-| **SQL Server** | Production-ready. |
+| **SQL Server** | Production-ready. Supported via both the Microsoft JDBC driver and jTDS. |
+| **SQLite** | Available in `dbdrivers.xml` for channel-level use. |
 
 > **Note:** These version requirements govern only the backing database used by the OIE server itself. Your channels are free to read from and write to any JDBC-accessible database, regardless of type or version.
 
@@ -36,11 +36,11 @@ Pre-built installers are available for each operating system:
 
 | Platform | Format |
 |---|---|
-| Windows | `.exe` installer |
-| Linux | `.sh` |
-| macOS | `.dmg` |
+| Windows | `.exe` installer (x64 and ARM) |
+| Linux | `.sh` installer |
+| macOS | macOS application folder (ARM and Intel) |
 
-Installers are available with or without a bundled JRE. Using an installer with a bundled JRE is the fastest way to get started.
+Installers are available with or without a bundled JRE (Zulu 17). Using an installer with a bundled JRE is the fastest way to get started.
 
 Download the latest release from the [Releases page](https://github.com/OpenIntegrationEngine/engine/releases).
 
@@ -68,9 +68,8 @@ The text-based installer prompts you through the same choices as the graphical v
 ### 3. Pre-packaged Distributions
 
 Pre-packaged archives are available:
-- **Windows**: `.zip`
+- **Windows**: `.zip` (x64 and ARM)
 - **Linux**: `.tar.gz`
-- **macOS**: `.tar.gz`
 
 Extract and run directly without a formal installer.
 
@@ -82,28 +81,40 @@ After installation, the directory structure is:
 
 ```
 OIE_HOME/
-├── appdata/              # Application data directory
-│   ├── mirthdb/          # Embedded Derby database (if using Derby)
-│   ├── keystore.jks      # TLS keystore
-│   └── configuration.properties  # Configuration map
-├── cli-lib/              # CLI libraries
-├── client-lib/           # Administrator client libraries
-├── conf/                 # Configuration files
-│   ├── mirth.properties          # Main server configuration
-│   ├── dbdrivers.xml             # Database driver definitions
-│   ├── log4j2.properties         # Logging configuration
-│   └── mirth-cli-config.properties  # CLI defaults
-├── custom-lib/           # User-provided libraries (added to server classpath)
-├── docs/                 # Documentation and license info
-│   └── javadocs/         # API javadocs
-├── extensions/           # Plugins and connector extensions
-├── logs/                 # Server log files
-├── public_html/          # Web server root
-├── server-lib/           # Server libraries
-├── webapps/              # Web applications
-├── oieserver              # Server launcher script (Linux/macOS)
-├── oieserver.ps1          # Server launcher script (Windows PowerShell)
-└── oieserver.vmoptions    # JVM options for the server
+├── appdata/                # Application data directory
+│   ├── mirthdb/            # Embedded Derby database (if using Derby)
+│   ├── keystore.jks        # TLS keystore
+│   ├── extension.properties        # Installed extensions metadata
+│   ├── server.id           # Unique server identifier
+│   └── configuration.properties    # Configuration map (created at runtime)
+├── cli-lib/                # CLI libraries
+├── client-lib/             # Administrator client libraries
+├── conf/                   # Configuration files
+│   ├── mirth.properties            # Main server configuration
+│   ├── dbdrivers.xml               # Database driver definitions
+│   ├── log4j2.properties           # Logging configuration
+│   ├── mirth-cli-config.properties # CLI defaults
+│   ├── base_includes.vmoptions     # Base JVM options (do not modify)
+│   ├── custom.vmoptions            # Custom user-defined JVM options
+│   └── default_modules.vmoptions   # Java 9+ module system options
+├── custom-lib/             # User-provided libraries (disabled by default)
+├── docs/                   # Documentation and license info
+│   └── javadocs/           # API javadocs
+├── extensions/             # Plugins and connector extensions
+├── logs/                   # Server log files
+├── manager-lib/            # Server Manager libraries
+├── public_html/            # Web server root
+├── public_api_html/        # REST API documentation
+├── server-launcher-lib/    # Launcher support libraries
+├── server-lib/             # Server libraries
+├── webapps/                # Web applications
+├── mirth-server-launcher.jar   # Server launcher JAR
+├── mirth-manager-launcher.jar  # Manager launcher JAR
+├── mirth-cli-launcher.jar      # CLI launcher JAR
+├── oieserver               # Server launcher script (Linux/macOS)
+├── oieserver.ps1           # Server launcher script (Windows PowerShell)
+├── oieserver.vmoptions     # JVM options for the server (console mode)
+└── oieservice.vmoptions    # JVM options for the server (service mode)
 ```
 
 ---
@@ -112,23 +123,21 @@ OIE_HOME/
 
 ### 1. Start the Server
 
-OIE is installed as a native service on each platform:
+The installer registers a native service that starts automatically on each platform:
 
 **Windows:**
 ```
-net start "OIE Server"
+net start "Open Integration Engine Service"
 ```
 Or use the Windows Services console (`services.msc`).
 
 **Linux:**
 ```bash
-sudo systemctl start oieserver
+sudo /etc/init.d/mcservice start
 ```
 
 **macOS:**
-```bash
-sudo launchctl load /Library/LaunchDaemons/com.oie.server.plist
-```
+The service starts automatically after a reboot. The launchd identifier is `com.oie.oieservice`.
 
 You can also start the server directly from the command line:
 
@@ -144,7 +153,7 @@ You can also start the server directly from the command line:
 
 ### 2. Access the Administrator
 
-1. Install a compatible Administrator launcher (Ballista, Nextgen, or Bridgelink). **Note:** IcedTea and OpenWebStart are not compatible and will not work.
+1. Install an Administrator launcher such as [Ballista](https://github.com/OpenIntegrationEngine/ballista), or use the built-in JNLP/WebStart mechanism available at `http://localhost:8080`.
 2. Launch the Administrator and connect to `https://localhost:8443`
 3. Log in with the default credentials:
    - **Username:** `admin`
