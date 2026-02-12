@@ -13,13 +13,13 @@ The following extensions ship with OIE:
 |---|---|
 | `dicom` | DICOM Listener and Sender |
 | `doc` | Document Writer (PDF/RTF) |
-| `file` | File/FTP/SFTP/S3/SMB Reader and Writer |
+| `file` | File/FTP/SFTP/S3/SMB/WebDAV Reader and Writer |
 | `http` | HTTP Listener and Sender |
 | `jdbc` | Database Reader and Writer |
 | `jms` | JMS Listener and Sender |
 | `js` | JavaScript Reader and Writer |
 | `smtp` | SMTP Email Sender |
-| `tcp` | TCP/MLLP Listener and Sender |
+| `tcp` | TCP Listener and Sender |
 | `vm` | Channel Reader and Writer (internal routing) |
 | `ws` | Web Service (SOAP) Listener and Sender |
 
@@ -44,8 +44,10 @@ The following extensions ship with OIE:
 | `destinationsetfilter` | Dynamic destination routing |
 | `directoryresource` | File-based custom library resources |
 | `globalmapviewer` | View global and channel map variables |
-| `httpauth` | HTTP authentication providers (Basic, Digest, JavaScript, OAuth2) |
+| `httpauth` | HTTP authentication providers (Basic, Digest, JavaScript, Custom Java Class, OAuth 2.0 Token Verification) |
 | `serverlog` | Real-time server log viewer in the Administrator |
+| `simple-channel-history` | Channel and code template version history tracking |
+| `tls-manager` | TLS-enabled connectors and certificate management |
 | `rbac` | Role-based access control |
 
 ### Viewers
@@ -70,27 +72,32 @@ Extensions are stored in:
 OIE_HOME/extensions/
 ```
 
-Each extension has its own subdirectory containing:
+Each extension has its own subdirectory. Connectors use `source.xml` and/or `destination.xml` for metadata, while plugins and data types use `plugin.xml`:
 ```
 extensions/
-└── http/
-    ├── http-server.jar       # Server-side classes
-    ├── http-client.jar       # Client-side classes (downloaded to Administrator)
-    ├── http-shared.jar       # Shared classes
-    ├── libs/                 # Extension dependencies
-    └── plugin.xml            # Extension metadata descriptor
+├── http/                         # Connector example
+│   ├── http-server.jar           # Server-side classes
+│   ├── http-client.jar           # Client-side classes (downloaded to Administrator)
+│   ├── http-shared.jar           # Shared classes
+│   ├── source.xml                # Source connector metadata
+│   └── destination.xml           # Destination connector metadata
+└── datapruner/                   # Plugin example
+    ├── datapruner-server.jar
+    ├── datapruner-client.jar
+    ├── datapruner-shared.jar
+    └── plugin.xml                # Plugin metadata descriptor
 ```
+Some extensions also include a `lib/` or `libs/` subdirectory for third-party dependencies.
 
 ---
 
 ## Extension Metadata
 
-Each extension has a `plugin.xml` descriptor that defines:
-- Extension name and version
-- Extension type (connector, plugin, data type, etc.)
-- Server-side and client-side class paths
-- Dependencies on other extensions
-- Configuration properties
+Extension metadata descriptors (`plugin.xml` for plugins, `source.xml`/`destination.xml` for connectors) define:
+- Extension name, author, and version
+- Server-side and client-side class names
+- Library JAR paths and types (server, client, shared)
+- API provider classes (servlet interfaces and implementations)
 
 ---
 
@@ -98,10 +105,9 @@ Each extension has a `plugin.xml` descriptor that defines:
 
 ### In the Administrator
 Navigate to **Extensions** in the main menu:
-- View all installed extensions
-- See extension metadata (version, author, description)
+- View all installed extensions in separate Connectors and Plugins tables
+- See extension metadata (name, author, version, URL, description)
 - Enable or disable extensions
-- Some extensions expose configuration properties
 
 ### Enabling/Disabling
 1. Select an extension in the list
@@ -112,7 +118,7 @@ Navigate to **Extensions** in the main menu:
 
 ## Installing New Extensions
 
-In the Administrator, go to **Extensions** and click **Install Extension**. Select the extension ZIP file and the server will install it after a restart.
+In the Administrator, go to **Extensions** and use the **Install Extension from File System** panel. Browse for the extension ZIP file and click **Install**. The server will install it after a restart.
 
 Extensions can also be installed manually:
 
@@ -123,9 +129,9 @@ Extensions can also be installed manually:
 
 ---
 
-## Free Community Plugins
+## Community-Contributed Plugins
 
-The following plugins are provided free of charge by third-party vendors. They do not ship with OIE but can be installed separately.
+The following plugins ship with OIE and were contributed by community vendors.
 
 ### Simple Channel History
 
@@ -133,28 +139,30 @@ The [Simple Channel History](https://github.com/pacmano1/simple-channel-history)
 
 ### TLS Manager
 
-The [TLS Manager](https://github.com/NovaMap-Health/tls-manager-plugin) plugin by NovaMap Health is a web-based extension for managing TLS certificates. Once installed, access it at `http://<host>:8080/tls-manager/`.
+The [TLS Manager](https://github.com/NovaMap-Health/tls-manager-plugin) plugin by NovaMap Health provides TLS-enabled networking for connectors and a web-based certificate manager. Access the certificate manager at `https://<host>:8443/tls-manager/`.
 
 ---
 
 ## Developing Custom Extensions
 
-Custom extensions can be developed by implementing the appropriate extension interfaces:
+Custom extensions can be developed by implementing the appropriate extension point interfaces or abstract classes:
 
-| Extension Type | Interface |
+| Extension Type | Class/Interface |
 |---|---|
-| **Server Plugin** | `ServerPlugin` |
-| **Service Plugin** | `ServicePlugin` |
-| **Channel Plugin** | `ChannelPlugin` |
-| **Data Type** | `DataTypeServerPlugin` |
-| **Resource Plugin** | `ResourcePlugin` |
-| **Library Plugin** | `LibraryPlugin` |
-| **Authorization Plugin** | `AuthorizationPlugin` |
-| **Transmission Mode** | `TransmissionModeProvider` |
+| **Server Plugin** | `ServerPlugin` (interface) |
+| **Service Plugin** | `ServicePlugin` (interface, extends ServerPlugin) |
+| **Channel Plugin** | `ChannelPlugin` (interface, extends ServerPlugin) |
+| **Data Type** | `DataTypeServerPlugin` (abstract class) |
+| **Resource Plugin** | `ResourcePlugin` (interface, extends ServerPlugin) |
+| **Library Plugin** | `LibraryPlugin` (interface, extends ResourcePlugin) |
+| **Authorization Plugin** | `AuthorizationPlugin` (interface, extends ServerPlugin) |
+| **Transmission Mode** | `TransmissionModeProvider` (abstract class, implements ServerPlugin) |
+| **Code Template Plugin** | `CodeTemplateServerPlugin` (interface, extends ServerPlugin) |
+| **Multi-Factor Auth Plugin** | `MultiFactorAuthenticationPlugin` (abstract class, extends ServicePlugin) |
 
 Extension development requires:
 1. Creating server-side and/or client-side JAR files
-2. Writing a `plugin.xml` descriptor
+2. Writing a metadata descriptor (`plugin.xml` for plugins, `source.xml`/`destination.xml` for connectors)
 3. Packaging everything into the extension directory structure
 4. Testing with a running OIE instance
 
