@@ -6,11 +6,13 @@ The Administrator is a Java-based desktop application for managing and configuri
 
 ## Launching the Administrator
 
-### Administrator Launcher
+### Administrator Launchers
 
-The **Administrator Launcher** is the standard way to open the Administrator on your local machine. It replaced the older Java Web Start approach, which was removed from Java starting with version 11. The Launcher works regardless of which OIE or Java version your server is running.
+The Administrator requires a launcher application to start. The following launchers are available:
 
-You can also reach the Launcher from the main landing page in your browser (typically `http://<server-host>:8080`).
+- [Ballista](https://github.com/OpenIntegrationEngine/ballista) — open-source launcher from the OIE project
+- NextGen Launcher — the launcher included with NextGen Connect / Mirth Connect
+- Bridgelink
 
 ### Direct Connection
 
