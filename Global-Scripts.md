@@ -15,7 +15,7 @@ Global Scripts are server-wide scripts that execute during server-level events. 
 ## Script Types
 
 ### Global Deploy Script
-Executes once when channels are deployed (after all individual channel deploy scripts run).
+Executes once when channels are deployed (before individual channel deploy scripts run).
 
 Use cases:
 - Initialize server-wide resources
@@ -39,7 +39,7 @@ globalMap.put('lookupTable', lookupMap);
 ```
 
 ### Global Undeploy Script
-Executes once when channels are undeployed (before individual channel undeploy scripts run).
+Executes once when channels are undeployed (after all individual channel undeploy scripts run).
 
 Use cases:
 - Clean up server-wide resources
@@ -88,12 +88,21 @@ Global scripts have access to:
 | Object | Description |
 |---|---|
 | `globalMap` | Server-wide variable map |
-| `globalChannelMap` | Per-channel global map (in pre/postprocessor) |
+| `globalChannelMap` | Per-channel global map (available when a channel context exists) |
 | `configurationMap` | Server configuration key-value pairs |
 | `logger` | Logging object |
-| `message` | Raw message string (preprocessor) or Message object (postprocessor) |
+| `connectorMessage` | ImmutableConnectorMessage (preprocessor only) |
+| `message` | Raw message string (preprocessor) or ImmutableMessage (postprocessor) |
+| `response` | Response from the channel postprocessor (global postprocessor only) |
+| `sourceMap` | Source map variables (postprocessor) |
+| `channelMap` | Channel map variables (postprocessor) |
+| `responseMap` | Response map variables (postprocessor) |
 | `channelName` | Name of the current channel (pre/postprocessor) |
 | `channelId` | ID of the current channel (pre/postprocessor) |
+| `router` | VMRouter for sending messages to other channels |
+| `replacer` | TemplateValueReplacer for variable substitution |
+| `DatabaseConnectionFactory` | Factory for creating database connections |
+| `alerts` | AlertSender for triggering alerts (when channel context exists) |
 
 ---
 
