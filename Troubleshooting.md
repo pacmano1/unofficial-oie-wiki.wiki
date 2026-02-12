@@ -12,7 +12,7 @@ Common issues and solutions when running OIE.
 **Solution:**
 1. Ensure Java 17+ is installed: `java -version`
 2. Set `OIE_JAVA_PATH` environment variable to the correct Java path
-3. Or configure `-java-cmd` in `oieserver.vmoptions`
+3. Or configure `-java-cmd` in `conf/custom.vmoptions`
 4. Use SDKMAN to install the correct version: `sdk env install`
 
 ### Port Already in Use
@@ -43,7 +43,7 @@ Common issues and solutions when running OIE.
 **Symptom:** `OutOfMemoryError` in logs.
 
 **Solution:**
-1. Increase heap size in `oieserver.vmoptions`:
+1. Increase heap size in `conf/custom.vmoptions`:
    ```
    -Xmx1024m
    ```
@@ -68,7 +68,7 @@ Common issues and solutions when running OIE.
 
 **Solution:**
 1. Self-signed certificates trigger browser warnings - click through to continue
-2. For production, install a CA-signed certificate via the TLS Manager
+2. For production, install a CA-signed certificate into the keystore (or use the [TLS Manager plugin](https://github.com/NovaMap-Health/oie-tls-manager) if installed)
 3. Ensure `https.client.protocols` includes protocols supported by the client
 
 ### Login Fails
@@ -88,7 +88,7 @@ Common issues and solutions when running OIE.
 **Symptom:** Channel stays in STOPPED state after clicking Start.
 
 **Solution:**
-1. Check **Dashboard > Server Log** for errors
+1. Check the **Server Log** panel on the Dashboard tab in the Administrator for errors
 2. Verify the source connector port is not already in use
 3. Check channel dependencies - required channels must be started first
 4. Look for script errors in deploy scripts
@@ -103,7 +103,7 @@ Common issues and solutions when running OIE.
 3. For TCP/MLLP: ensure the transmission mode matches (MLLP framing)
 4. For File Reader: verify the directory path and file name filter
 5. For Database Reader: test the SQL query manually
-6. Check the Dashboard Connector Status panel for connection events
+6. Check the Connector Status panel on the Dashboard tab in the Administrator for connection events
 
 ### Messages Stuck in Queue
 **Symptom:** Queue count increases, messages not being sent.
@@ -154,7 +154,7 @@ Common issues and solutions when running OIE.
 
 ### High Memory Usage
 **Solution:**
-1. Increase heap size in `oieserver.vmoptions`
+1. Increase heap size in `conf/custom.vmoptions`
 2. Reduce message storage mode (Development uses the most memory)
 3. Enable content pruning
 4. Check for large messages consuming memory
