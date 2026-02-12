@@ -80,7 +80,7 @@ For archive-based installations (ZIP/TAR.GZ):
 Update the image tag in your Docker configuration:
 
 ```bash
-docker pull openintegrationengine/oie-server:<new-version>
+docker pull openintegrationengine/engine:<new-version>
 ```
 
 Ensure your data volumes are preserved across container updates.
@@ -101,7 +101,7 @@ Check the server logs (`logs/mirth.log`) for:
 
 Navigate to **Settings > Database Tasks** in the Administrator. Some upgrades create cleanup or optimization tasks for the underlying database. If no tasks appear, the database is up to date.
 
-- These tasks are **not** run automatically — you must select a task row and click **Run Task** in the Database Tasks Tasks panel
+- These tasks are **not** run automatically — you must select a task row and click **Run Task** in the task panel on the left
 - Some tasks require affected channels to be **stopped** before they can execute
 - Tasks may take a long time on large databases; monitor progress via the Status column and server logs
 
@@ -129,7 +129,7 @@ If the upgrade fails:
    - Restore `conf/mirth.properties` and any other customized configuration files
 3. Start the old version
 
-You can also restore a server configuration backup via the Administrator (**Settings > Server Tab > Server Tasks > Restore Config**). Note that this overwrites all current channels, alerts, server properties, and plugin properties. A confirmation dialog gives you the option to automatically deploy all channels after the restore.
+You can also restore a server configuration backup via the Administrator (**Settings > Server Tab > Server Tasks > Restore Config**). Note that this overwrites all current channels, alerts, code templates, server properties, global scripts, and plugin properties. A confirmation dialog gives you the option to automatically deploy all channels after the restore.
 
 > **Important:** If database migrations have already run, you must restore the database to its pre-upgrade state. You cannot simply run the old version against a migrated database.
 
