@@ -48,10 +48,10 @@ Message storage settings work together with pruning to control data volume:
 
 | Mode | What's Stored | Pruning Impact |
 |---|---|---|
-| **Development** | All content types | Largest storage footprint |
-| **Production** | Raw and encoded content | Moderate storage |
+| **Development** | All content types including intermediate processing states | Largest storage footprint |
+| **Production** | Everything except processed raw, transformed, and processed response content | Moderate storage |
 | **Raw** | Only raw content | Smaller storage |
-| **Metadata Only** | Only metadata | Minimal storage |
+| **Metadata** | Only metadata, no message content | Minimal storage |
 | **Disabled** | Nothing | No pruning needed |
 
 Set storage mode per-channel in the channel properties.
@@ -76,11 +76,11 @@ resetstats [lifetime]
 
 ### REST API
 ```bash
-# Remove messages for a specific channel
+# Remove all messages for a specific channel
 curl -k -X DELETE \
   -H "X-Requested-With: OIE" \
   -u admin:admin \
-  "https://localhost:8443/api/channels/{channelId}/messages"
+  "https://localhost:8443/api/channels/{channelId}/messages/_removeAll"
 ```
 
 ---
@@ -143,6 +143,6 @@ Keep an eye on:
 - **Queue depths** for destinations
 - **Error counts** (errored messages are retained until pruned)
 
-Use the `dump stats` CLI command to export statistics for analysis.
+Use the `dump stats "path"` CLI command to export statistics to a file for analysis.
 
 [Back to Home](Home)
