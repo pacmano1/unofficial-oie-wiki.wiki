@@ -6,8 +6,8 @@ Common questions about using the Open Integration Engine.
 
 ## General
 
-### What is the relationship between OIE and Mirth Connect?
-OIE (Open Integration Engine) is an open-source fork of Mirth Connect, created after Mirth Connect shifted to a proprietary model. OIE continues the legacy of open healthcare integration under the Mozilla Public License 2.0.
+### What is the relationship between OIE and Mirth Connect™?
+OIE (Open Integration Engine) is an open-source fork of Mirth Connect™, created after Mirth Connect™ shifted to a proprietary model. OIE continues the legacy of open healthcare integration under the Mozilla Public License 2.0.
 
 ### What Java version is required?
 Java 17 or later. The server launcher script automatically searches for a compatible runtime.
