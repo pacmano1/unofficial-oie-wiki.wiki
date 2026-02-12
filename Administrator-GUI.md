@@ -23,7 +23,7 @@ Once launched, the Administrator connects to the server over HTTPS on port `8443
 - Enter the server URL (e.g. `https://<host>:8443`)
 - Provide your username and password
 - Default credentials on a fresh installation: `admin` / `admin`
-- You will be asked to change the default password upon first login
+- On first login you will be prompted to review your user account information and optionally change your password
 
 ---
 
@@ -39,7 +39,7 @@ The Administrator window is divided into several key regions:
 | **Context Tasks** | Action buttons below the navigation that change depending on the current view (e.g. Deploy, Start, Stop when on the Dashboard) |
 | **Other Tasks** | A fixed set of utility links available from every view: Notifications, View User API, View Client API, Help, About, Logout |
 | **Content Area** | The main panel on the right side where the selected view is displayed |
-| **Status Bar** | Shows the server connection URL, logged-in user, and current time at the bottom of the window |
+| **Status Bar** | Shows the server connection URL, logged-in user, and server time with timezone at the bottom of the window |
 | **Progress Bar** | Indicates background task progress in the bottom-right corner |
 
 ---
@@ -148,11 +148,11 @@ The bottom-left section of every view provides a set of global utility links:
 
 | Task | Description |
 |---|---|
-| **Notifications** | Displays messages received from OIE headquarters (version announcements, news). New unread items trigger a count badge. |
+| **Notifications** | Displays OIE release announcements fetched from the project's GitHub repository. New unread items trigger a count badge. |
 | **View User API** | Opens the User API (Javadoc) documentation in your browser |
 | **View Client API** | Opens the REST API documentation in your browser |
 | **Help** | Opens the OIE wiki in your browser |
-| **About** | Shows version, build date, server ID, Java version, and license information |
+| **About** | Shows version, build date, server ID, Java version, and third-party software acknowledgements |
 | **Logout** | Ends your session and returns to the login screen |
 
 [Back to Home](Home)
