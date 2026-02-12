@@ -104,13 +104,25 @@ Complete reference for all properties in `conf/mirth.properties`.
 
 | Property | Default | Description |
 |---|---|---|
-| `server.api.require-requested-with` | `true` | Require X-Requested-With header |
+| `server.api.require-requested-with` | `true` | Require X-Requested-With header (protects against CSRF) |
+| `server.api.allowhttp` | `false` | Allow REST API access over HTTP (only applies when HTTP is enabled) |
 | `server.api.accesscontrolalloworigin` | `*` | CORS allowed origins |
 | `server.api.accesscontrolallowcredentials` | `false` | CORS allow credentials |
 | `server.api.accesscontrolallowmethods` | `GET, POST, DELETE, PUT` | CORS allowed methods |
 | `server.api.accesscontrolallowheaders` | `Content-Type` | CORS allowed headers |
 | `server.api.accesscontrolexposeheaders` | (empty) | CORS exposed headers |
 | `server.api.accesscontrolmaxage` | (empty) | CORS preflight cache (seconds) |
+| `server.api.contentsecuritypolicy` | `frame-ancestors 'none'` | Content-Security-Policy header value |
+| `server.api.xframeoptions` | `DENY` | X-Frame-Options header value (clickjacking protection) |
+| `http.stricttransportsecurity` | `true` | Enable Strict-Transport-Security header |
+
+### Session Management
+
+| Property | Default | Description |
+|---|---|---|
+| `server.api.sessioncache` | `default` | Session cache strategy (`default` or `none`) |
+| `server.api.sessionstore` | `false` | Store session data in the database |
+| `server.api.sessionstoretable` | `sessiondata` | Database table name for session storage (only used when `server.api.sessionstore` is `true`) |
 
 ---
 
@@ -135,6 +147,22 @@ Complete reference for all properties in `conf/mirth.properties`.
 | Property | Default | Description |
 |---|---|---|
 | `configurationmap.path` | `${dir.appdata}/configuration.properties` | Configuration map file location |
+
+---
+
+## Advanced
+
+These properties are not present in the shipped `mirth.properties` file but are recognized by the server when added manually.
+
+| Property | Default | Description |
+|---|---|---|
+| `donkey.statsupdateinterval` | `1000` | Interval in milliseconds for updating channel statistics |
+| `server.startuplocksleep` | `0` | Sleep time in milliseconds when waiting for a startup lock (used in clustered or concurrent-start scenarios) |
+| `server.api.bypassword` | (empty) | Base64-encoded bypass password for the REST API |
+| `configurationmap.location` | `file` | Configuration map storage location (`file` or `database`) |
+| `xstream.denytypes` | (empty) | Comma-separated list of class names to deny in XStream deserialization |
+| `xstream.allowtypes` | (empty) | Comma-separated list of class names to allow in XStream deserialization |
+| `xstream.allowtypehierarchies` | (empty) | Comma-separated list of class hierarchies to allow in XStream deserialization |
 
 ---
 
