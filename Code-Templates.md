@@ -10,9 +10,9 @@ Code templates are organized into **libraries**. Each library can be assigned to
 
 ```
 Code Template Library
-├── Code Template 1 (function)
-├── Code Template 2 (function)
-└── Code Template 3 (code snippet)
+├── Code Template 1 (Function)
+├── Code Template 2 (Compiled Code Block)
+└── Code Template 3 (Drag-and-Drop Code Block)
 ```
 
 ---
@@ -36,7 +36,7 @@ Access via the main menu or navigation panel:
 2. Click **New Code Template**
 3. Configure:
    - **Name** - Descriptive name
-   - **Type** - Function or Code (snippet)
+   - **Type** - Function, Drag-and-Drop Code Block, or Compiled Code Block
    - **Context** - Where it can be used (see below)
    - **Code** - The JavaScript implementation
 
@@ -45,7 +45,7 @@ Access via the main menu or navigation panel:
 ## Template Types
 
 ### Function
-A named function that can be called from channel scripts:
+A named function that can be called from channel scripts. Functions are automatically added to the script context of assigned channels.
 
 ```javascript
 /**
@@ -67,22 +67,35 @@ var name = formatPatientName(
 );
 ```
 
-### Code Snippet
-A block of code that is included (injected) into the script context. Useful for shared initialization code or constants.
+### Compiled Code Block
+A block of code that is compiled and added to the script context, similar to a function. Useful for shared initialization code or constants.
+
+### Drag-and-Drop Code Block
+A code block that can be dragged from the reference list into the script editor. Unlike Functions and Compiled Code Blocks, Drag-and-Drop Code Blocks are **not** automatically added to the script context.
 
 ---
 
 ## Execution Contexts
 
-Code templates can be restricted to specific contexts:
+Code templates can be restricted to specific contexts. There are 15 context types organized into three categories:
 
-| Context | Description |
+| Category | Context |
 |---|---|
-| **Global Scripts** | Deploy, undeploy, preprocessor, postprocessor |
-| **Channel Scripts** | All channel-level scripts |
-| **Source Connector** | Source filter and transformer |
-| **Destination Connector** | Destination filter and transformer |
-| **Response Transformer** | Response transformer scripts |
+| **Global** | Deploy Script |
+| **Global** | Undeploy Script |
+| **Global** | Preprocessor Script |
+| **Global** | Postprocessor Script |
+| **Channel** | Deploy Script |
+| **Channel** | Undeploy Script |
+| **Channel** | Preprocessor Script |
+| **Channel** | Postprocessor Script |
+| **Channel** | Attachment Script |
+| **Channel** | Batch Script |
+| **Connector** | Source Receiver Script(s) |
+| **Connector** | Source Filter / Transformer Script |
+| **Connector** | Destination Filter / Transformer Script |
+| **Connector** | Destination Dispatcher Script |
+| **Connector** | Destination Response Transformer Script |
 
 Select the appropriate contexts when creating a template. Templates are only available in their assigned contexts.
 
