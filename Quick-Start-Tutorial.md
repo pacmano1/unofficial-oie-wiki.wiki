@@ -79,7 +79,7 @@ Destinations define where processed messages are sent.
 
 ### Send a Test Message
 
-You can send a test HL7 message using any TCP client or the built-in **Send Message** dialog:
+You can send a test HL7 message using a TCP client such as [HAPI Test Panel](https://hapifhir.github.io/hapi-hl7v2/hapi-testpanel/) or [HL7Spy](https://hl7spy.ca/), or use the built-in **Send Message** dialog:
 
 1. On the **Dashboard**, select your channel in the table
 2. In the **Dashboard Tasks** panel on the left, click **Send Message**
