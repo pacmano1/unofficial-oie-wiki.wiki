@@ -1,8 +1,6 @@
 # Alerts and Notifications
 
-OIE includes a built-in, error-driven alerting system that watches for problems on selected channels and takes action when they occur — typically sending an email or routing data to another channel. The **Advanced Alerting** commercial extension builds on this with metric-based triggers, escalation tiers, scheduling, and notification throttling.
-
-This page covers the built-in alerting capabilities.
+OIE includes a built-in, error-driven alerting system that watches for problems on selected channels and takes action when they occur — typically sending an email or routing data to another channel.
 
 ---
 
@@ -37,16 +35,16 @@ Choose which categories of error should trigger the alert. You can select one or
 | **Serializer** | Errors when converting a message to or from its internal representation (e.g. parsing HL7 to XML) |
 | **Filter** | Errors thrown by a source or destination filter rule |
 | **Transformer** | Errors thrown by a source or destination transformer step |
-| **User Defined Transformer** | Errors triggered by a manual call to `alerts.sendAlert` from any script |
+| **User Defined Transformer** | Errors dispatched by a manual call to `alerts.sendAlert(errorMessage)` from any script |
 | **Response Validation** | Errors from destination response validation — for example, receiving an HL7 NACK |
 | **Response Transformer** | Errors from a destination's response transformer step |
 | **Attachment Handler** | Errors from the attachment handler |
 | **Deploy Script** | Errors from a channel's deploy script |
 | **Preprocessor Script** | Errors from a global or channel preprocessor script |
-| **Post Processor Script** | Errors from a global or channel post processor script |
+| **Postprocessor Script** | Errors from a global or channel postprocessor script |
 | **Undeploy Script** | Errors from a channel's undeploy script |
 
-You can optionally provide a **regex pattern** that is matched against the error source, message text, and exception stack trace. Only errors that match the regex will trigger the alert.
+You can optionally provide a **regex pattern** that is matched against the full error output — a composite string that includes the error type, error source line (if available), the custom error message, and the exception stack trace. Only errors whose combined output matches the regex will trigger the alert.
 
 ### Channel and Connector Selection
 
@@ -68,7 +66,6 @@ Each alert can have multiple actions that all fire when the alert triggers. For 
 | **Email** | Sends an email to the address specified in the Recipient column. Uses the Subject and Template fields. |
 | **User** | Sends an email to the email address on file for the selected OIE user account |
 | **Channel** | Dispatches the Template content as a message to the channel specified in the Recipient column. The Subject field is ignored. |
-| **Role** | Sends an email to every user assigned to the selected role (only available when the User Authorization extension is installed) |
 
 #### Subject and Template
 
@@ -85,17 +82,18 @@ These variables can be used in the Subject and Template fields:
 | `${alertId}` | The alert's unique ID |
 | `${alertName}` | The alert's name |
 | `${serverId}` | The server's unique ID |
-| `${globalMapVariable}` | Placeholder indicating any global or configuration map variable can be used |
-| `${date}` | The current date in human-readable format |
-| `${systemTime}` | The current time as a Unix epoch value in milliseconds |
-| `${error}` | The full error output including source location, line number, and details |
-| `${errorMessage}` | The exception message or detail string, when an exception is involved |
+| `${date}` | A Velocity DateTool object — use `${date.get('yyyy-MM-dd HH:mm:ss')}` for formatted output |
+| `${systemTime}` | The time the error occurred, as a Unix epoch value in milliseconds |
+| `${error}` | The full error output including error type, source line, message, and stack trace |
+| `${errorMessage}` | The exception message string, or "No exception message." if no exception is present |
 | `${errorType}` | The error category (matches the categories listed above) |
 | `${channelId}` | The ID of the channel where the error occurred |
 | `${channelName}` | The name of that channel |
 | `${connectorName}` | The name of the connector where the error occurred |
-| `${connectorType}` | Whether the connector is a source or destination |
-| `${messageId}` | The message ID associated with the error |
+| `${connectorType}` | The connector protocol name (e.g. "TCP Sender", "HTTP Listener"), if available |
+| `${messageId}` | The message ID associated with the error (only present when a message is involved) |
+
+Global Map and Configuration Map entries are also available by name — for example, `${myGlobalVar}` will resolve if a matching entry exists.
 
 ### Example Template
 
@@ -125,8 +123,6 @@ For email-based alert actions to work, you need to configure the SMTP settings o
 | **Username / Password** | SMTP credentials (when authentication is enabled) |
 
 You can test the configuration with the **Send Test Email** button.
-
-> **Note:** When saving an alert that uses email actions, OIE will warn you if SMTP settings have not been configured.
 
 ---
 
