@@ -1,26 +1,35 @@
 # Debugger
 
-The OIE Debugger allows you to step through channel processing interactively, inspecting message content and variable state at each filter rule and transformer step.
+The OIE Debugger allows you to step through channel JavaScript execution interactively, inspecting variable state at each point in your scripts.
 
 ---
 
 ## Overview
 
-The Debugger is a development tool for troubleshooting channel logic. When a channel is deployed in debug mode, you can:
+The Debugger is built on the Rhino JavaScript engine's debugging API. When a channel is deployed in debug mode, a standalone debugger window opens where you can:
 
-- Set breakpoints on filter rules and transformer steps
-- Step through execution one step at a time
-- Inspect message content (`msg`, `tmp`) at each step
-- View variable map contents (channelMap, connectorMap, etc.)
-- Evaluate expressions in real time
+- Set line-level breakpoints in JavaScript source
+- Step through execution one line at a time
+- Inspect `this` and local scope variables at each breakpoint
+- Evaluate expressions and set watches
+- Control execution flow (break, resume, step into/over/out)
 
 ---
 
 ## Deploying in Debug Mode
 
-1. In the **Channels** view, select the channel
-2. Click **Deploy Channel in Debug Mode** (or use the channel task menu)
-3. The channel deploys and the Debugger window opens
+1. Select the channel in the **Channels** view or open it in the channel editor
+2. Click **Debug Channel** in the channel tasks panel
+3. A **Debug Channel** dialog appears with checkboxes to select which scripts to debug:
+   - Deploy/Undeploy/Preprocessor/Postprocessor scripts
+   - Attachment/Batch scripts
+   - Source connector scripts
+   - Source filter/transformer
+   - Destination filter/transformer
+   - Destination connector scripts
+   - Destination response transformer
+4. Select the desired script types and click **OK**
+5. The channel deploys and the debugger window opens
 
 > **Note:** Debug mode affects performance. Only use it during development, not in production.
 
@@ -28,68 +37,75 @@ The Debugger is a development tool for troubleshooting channel logic. When a cha
 
 ## Debugger Window
 
-The Debugger interface provides:
+The Debugger opens as a separate Rhino JavaScript Debugger window with two main areas: source windows for viewing code, and a context panel for inspecting variables.
 
-### Coding Area
-- Displays the current filter rule or transformer step code
-- Highlights the currently executing line
-- Read-only during debug execution
+### Source Windows
+- Display the JavaScript source for the scripts being debugged
+- A yellow arrow in the gutter indicates the currently executing line
+- Line numbers and breakpoint markers appear in the left gutter
 
 ### Debug Controls
 
-| Control | Action |
-|---|---|
-| **Step Into** | Execute the current step and move to the next |
-| **Step Over** | Execute the current step without entering sub-functions |
-| **Resume** | Continue execution until the next breakpoint |
-| **Stop** | Halt debug execution |
+| Control | Shortcut | Action |
+|---|---|---|
+| **Break** | Pause | Pause execution at the current point |
+| **Go** | F5 | Resume execution until the next breakpoint |
+| **Step Into** | F11 | Step into the current function call |
+| **Step Over** | F7 | Execute the current line without entering sub-functions |
+| **Step Out** | F8 | Execute until the current function returns |
 
-### Variable Inspector
-- View the contents of all variable maps at the current execution point
-- See `msg` and `tmp` XML content
-- Inspect `channelMap`, `connectorMap`, `sourceMap`, and other maps
+### Context Panel
+The context panel has a **Context** dropdown to select the current stack frame, and two sets of tabs:
+
+**Variable tabs:**
+- **this** — displays properties of the current `this` object in a tree table
+- **Locals** — displays local variables in the current scope
+
+**Evaluation tabs:**
+- **Watch** — shows watched expressions and their values
+- **Evaluate** — a text area where you can type and execute JavaScript expressions during a breakpoint
 
 ---
 
 ## Debugger Menus
 
 ### File Menu
-- Open and close debug sessions
-- Save debug session information
+- **Open** — open a JavaScript source file
+- **Run** — load and run a JavaScript file
+- **Exit** — close the debugger
 
 ### Edit Menu
-- Copy content from the debug view
-- Search within the code display
+- **Cut**, **Copy**, **Paste** — standard clipboard operations
+- **Go to function** — jump to a function definition
+- **Go to line** — jump to a specific line number (Ctrl+L)
 
 ### Debug Menu
-- Step controls (Step Into, Step Over, Resume, Stop)
-- Breakpoint management
-- Reset debug session
+- **Break**, **Go**, **Step Into**, **Step Over**, **Step Out** — execution control
+- **Break on Exceptions** — pause when an exception is thrown
+- **Break on Function Enter** — pause at each function entry
+- **Break on Function Return** — pause at each function return
 
 ### Window Menu
-- Arrange debug window panels
-- Show/hide variable inspector and other panes
+- **Cascade** — cascade open source windows
+- **Tile** — tile open source windows
+- **Console** — show the console window
+- Lists open source file windows for quick navigation
 
 ---
 
 ## Setting Breakpoints
 
-1. In the filter/transformer editor, click on the gutter (left margin) next to a rule or step
-2. A breakpoint indicator appears
-3. When the debugger reaches that point, execution pauses
-4. Inspect the state and use step controls to continue
+1. In a source window, click in the left gutter next to a line number
+2. A breakpoint indicator appears on that line
+3. When execution reaches that line, the debugger pauses
+4. Inspect variables in the context panel and use step controls to continue
 
----
-
-## JVM Configuration
-
-To use the debugger, the server JVM may need specific options enabled. Ensure the debug-related module options are included in the server's vmoptions files.
+You can also use the right-click context menu in source windows to set or clear breakpoints.
 
 ---
 
 ## Tips
 
-- Deploy only one channel in debug mode at a time for clarity
 - Use debug mode to verify transformer step order and variable values
 - Check filter rule evaluation to confirm accept/reject behavior
 - The debugger is especially useful for complex JavaScript steps
