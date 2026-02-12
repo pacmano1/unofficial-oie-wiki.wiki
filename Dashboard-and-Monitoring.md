@@ -51,7 +51,7 @@ When a row represents a **group** rather than a single channel, the status refle
 | **Waiting For Response** | The destination connector has sent a message and is awaiting a reply |
 | **Connected** | The source connector has one or more active client connections. Typically includes a count of connected clients. |
 
-> **Note:** If the connection status appears in red, the source connector has reached its maximum allowed client connections. Existing clients can still send, but no new connections will be accepted until one disconnects.
+> **Note:** When a source connector has active client connections, the connection count is shown in parentheses after the status. If the connector has reached its maximum allowed connections, the count appears in red. Existing clients can still send, but no new connections will be accepted until one disconnects.
 
 ---
 
@@ -100,7 +100,7 @@ Tags appear as colored text bubbles next to channel names by default. Use the co
 
 ### Current vs. Lifetime
 
-- **Current Statistics** — Counts since the channel was last deployed. This is the default view.
+- **Current Statistics** — Counts since the statistics were last reset. This is the default view.
 - **Lifetime Statistics** — Cumulative totals across all deployments.
 
 Toggle between the two using the radio buttons at the bottom of the dashboard table.
@@ -124,7 +124,7 @@ The **Server Log** tab (below the dashboard table) mirrors the most recent entri
 Long messages are truncated in the table — double-click an entry to see the full text in a separate window.
 
 Controls:
-- **Log Size** (bottom-right) — Adjust how many entries to keep in the tab (default 99). New entries push out the oldest.
+- **Log Size** (bottom-right) — Adjust how many entries to keep in the tab (default 50). New entries push out the oldest.
 - **Start/Pause** button (bottom-left) — Freezes the log display so entries are not rotated out while you inspect them
 - **X** button (bottom-left) — Clears all entries currently displayed
 
@@ -170,11 +170,9 @@ The top portion of the browser lists messages matching your search criteria. Mes
 | **Status** | The connector message status (Received, Filtered, Transformed, Sent, Queued, Error, Pending) |
 | **Received Date** | When the message was received by this connector |
 | **Response Date** | When the response was recorded |
-| **Errors** | Whether errors occurred: Processing, Response, Post Processor, or Multiple |
-| **Source** | Custom metadata — typically the sending facility for HL7 v2.x messages |
-| **Type** | Custom metadata — typically the message type and trigger for HL7 v2.x |
+| **Errors** | Whether errors occurred: Processing, Response, Postprocessor, or Multiple |
 
-Additional columns (Orig. Received Date, Send Attempts, Send Date, Server Id, Original Server Id, Original Id, Import Id, Import Channel Id) can be shown through the Column Options control.
+Additional columns (Orig. Received Date, Send Attempts, Send Date, Server Id, Original Server Id, Original Id, Import Id, Import Channel Id, Channel Name) can be shown through the Column Options control. Channels with custom metadata columns will also display those columns.
 
 ### Message Content
 
@@ -191,7 +189,7 @@ Select a connector message and use the **Messages** tab below the table to view 
 | **Response Transformed** | The serialized form of the response after the response transformer (destination connectors only) |
 | **Processed Response** | The response in its final deserialized form (destination connectors only) |
 
-Enable **Format Messages** to pretty-print XML and JSON content for easier reading. This affects only the display, not the stored data.
+Enable **Format XML Messages** to pretty-print XML and JSON content for easier reading. This affects only the display, not the stored data.
 
 ### Mappings Tab
 
@@ -247,7 +245,7 @@ Filter events by date range, name text, severity level (Information, Warning, Er
 ### Event Tasks
 
 - **Refresh** — Reload within the current search (preserves page position)
-- **Export All Events** — Write all events to a CSV file in the server's exports directory
+- **Export All Events** — Write all events to a text file in the server's exports directory
 
 ### PHI Events
 
