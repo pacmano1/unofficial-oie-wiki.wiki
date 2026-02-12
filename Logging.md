@@ -33,15 +33,21 @@ appender.console.type = Console
 appender.console.name = stdout
 appender.console.layout.type = PatternLayout
 appender.console.layout.pattern = %-5p %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c: %m%n
+appender.console.layout.charset = UTF-8
 
 # File appender (rolling)
+dir.logs = logs
 appender.rolling.type = RollingFile
 appender.rolling.name = fout
 appender.rolling.fileName = logs/mirth.log
 appender.rolling.filePattern = logs/mirth.log.%i
+appender.rolling.policies.type = Policies
 appender.rolling.policies.size.type = SizeBasedTriggeringPolicy
 appender.rolling.policies.size.size = 500KB
+appender.rolling.strategy.type = DefaultRolloverStrategy
 appender.rolling.strategy.max = 20
+appender.rolling.layout.type = PatternLayout
+appender.rolling.layout.pattern = %-5p %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c: %m%n
 ```
 
 ### Log Rotation
@@ -164,9 +170,10 @@ Logger output appears in:
 
 The **Server Log** plugin provides a real-time log viewer in the Administrator:
 - View log entries as they are written
-- Filter by log level
-- Search log content
-- Pause/resume auto-scrolling
+- Double-click an entry to view its full content
+- Pause/resume log polling
+- Clear the displayed log
+- Configure the maximum number of displayed entries
 
 ---
 
