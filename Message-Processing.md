@@ -32,7 +32,7 @@ As data travels through a channel, multiple snapshots of it are captured at diff
 
 | Content Type | Description |
 |---|---|
-| **Raw** | The message in its original form as received by the source connector |
+| **Raw** | The inbound message after attachment extraction but before any preprocessor modification |
 | **Processed Raw** | The message after the preprocessor script has had a chance to modify it |
 | **Transformed** | The internal (typically XML) representation after serialization — only present when a filter or transformer is configured |
 | **Encoded** | The final outbound form after deserialization from the internal representation |
@@ -45,7 +45,7 @@ As data travels through a channel, multiple snapshots of it are captured at diff
 | **Raw** | The starting data for the destination, which is always a copy of the source's encoded output |
 | **Transformed** | The internal representation after the destination's own serialization — only present when a filter or transformer is configured |
 | **Encoded** | The final outbound form after the destination's transformer and deserialization |
-| **Sent** | The actual payload and connection properties used when dispatching to the external system |
+| **Sent** | A snapshot of the destination connector properties (dispatch parameters and envelope) captured before the send attempt |
 | **Response** | The reply received back from the external system |
 | **Response Transformed** | The internal representation of the response — only present when a response transformer is configured |
 | **Processed Response** | The response in its final form after response transformation and deserialization |
@@ -60,7 +60,7 @@ As data travels through a channel, multiple snapshots of it are captured at diff
 |---|---|
 | **RECEIVED** | Data has been persisted but is still being actively processed |
 | **FILTERED** | The message was rejected by a filter and will not continue |
-| **TRANSFORMED** | The source transformer has finished (intermediate state) |
+| **TRANSFORMED** | The transformer has completed successfully; for the source connector this is the final status |
 | **SENT** | The destination successfully dispatched the message |
 | **QUEUED** | The message is waiting in the destination queue, either for initial delivery or retry |
 | **ERROR** | Something went wrong during processing |
@@ -156,7 +156,7 @@ These steps run independently for every destination connector the message reache
 
 > **Note:** When no filter or transformer is present, no transformed or encoded content will exist. The raw data carries forward directly.
 
-8. The destination connector assembles the outbound payload, saves it as **sent** data, and dispatches it to the external system.
+8. The destination connector captures a snapshot of its dispatch properties as **sent** data, then dispatches the message to the external system.
 9. Any reply from the external system is captured as the **response** data.
 10. If a response transformer is configured, the response is serialized into the **response inbound data type's** internal format.
 11. The response transformer runs.
@@ -188,20 +188,20 @@ When a destination dispatches data, any stored attachments are automatically spl
 
 When a destination has queuing enabled:
 
-1. Messages that fail initial delivery are placed in a **persistent queue**
+1. Depending on the queue mode, messages are either placed directly into a **persistent queue** or attempted first and queued on failure
 2. A background thread retries queued messages at configurable intervals
 3. Queue settings include:
    - **Retry interval** (milliseconds between attempts)
    - **Rotate queue** (move failed messages to the back of the queue)
-   - **Retry count** (maximum attempts before marking as ERROR)
-   - **Queue threads** (parallel queue processing)
+   - **Retry count** (maximum retry attempts before marking as ERROR)
+   - **Thread count** (number of parallel queue processing threads)
 
 ### Queue Modes
 | Mode | Behavior |
 |---|---|
-| **Queue on failure** | Attempt immediate send; queue only on failure |
+| **Queue on failure** | Attempt immediate send if the queue is empty; queue on failure |
 | **Always queue** | Always queue first, then send from queue thread |
-| **Never queue** | Fail immediately on error (no retry) |
+| **Never queue** | No queuing; retries still apply based on the retry count setting |
 
 ---
 
