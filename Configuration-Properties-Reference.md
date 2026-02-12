@@ -53,7 +53,7 @@ Complete reference for all properties in `conf/mirth.properties`.
 |---|---|---|
 | `database` | `derby` | Database type: `derby`, `mysql`, `postgres`, `oracle`, `sqlserver` |
 | `database.url` | (Derby embedded) | JDBC connection URL |
-| `database.driver` | (auto) | Custom JDBC driver class |
+| `database.driver` | (none) | JDBC driver class override (e.g. `com.microsoft.sqlserver.jdbc.SQLServerDriver`) |
 | `database.username` | (empty) | Database username |
 | `database.password` | (empty) | Database password |
 | `database.max-connections` | `20` | Read/write connection pool size |
@@ -66,6 +66,7 @@ Complete reference for all properties in `conf/mirth.properties`.
 | Property | Default | Description |
 |---|---|---|
 | `database-readonly.url` | (same as primary) | Read-only JDBC URL |
+| `database-readonly.driver` | (same as primary) | Read-only JDBC driver class override |
 | `database-readonly.username` | (same as primary) | Read-only username |
 | `database-readonly.password` | (same as primary) | Read-only password |
 
