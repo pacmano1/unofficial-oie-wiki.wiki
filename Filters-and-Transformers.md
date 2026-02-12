@@ -71,11 +71,11 @@ When a transformer has an outbound template configured, a second variable called
 
 | Step Type | Description |
 |---|---|
-| **Mapper** | Extracts a value from the inbound message and stores it as a named variable in the connector map |
+| **Mapper** | Extracts a value from the inbound message and stores it as a named variable in a selected map (defaults to the channel map) |
 | **Message Builder** | Writes a value into a specific field of the outbound template |
 | **JavaScript** | Runs arbitrary JavaScript for complex transformations |
 | **External Script** | Loads and runs a JavaScript file from the server filesystem |
-| **XSLT** | Applies an XSLT stylesheet to the XML form of the message |
+| **XSLT Step** | Applies an XSLT stylesheet to a specified XML source and stores the result in the channel map |
 | **Destination Set Filter** | Dynamically controls which destinations will receive the message by modifying the destination set |
 | **Iterator** | Loops through repeating segments or elements, executing child steps for each iteration |
 
@@ -85,11 +85,12 @@ Pulls a value from the message and saves it as a variable.
 
 | Field | Description |
 |---|---|
-| **Variable** | The name under which the value is stored (goes into the connector map) |
+| **Variable** | The name under which the value is stored |
 | **Mapping** | The expression to evaluate (e.g. `msg['PID']['PID.3']['PID.3.1'].toString()`) |
 | **Default Value** | Fallback value when the mapping returns empty |
+| **Scope** | Which map to store the variable in — Channel Map (default), Connector Map, Global Channel Map, Global Map, or Response Map |
 
-Once mapped, the variable can be accessed in JavaScript with `channelMap.get('variableName')` and in Velocity template fields (such as File Writer paths) with `${variableName}`.
+Once mapped, the variable can be accessed in JavaScript using the corresponding map object (e.g., `channelMap.get('variableName')` for Channel Map scope) and in Velocity template fields (such as File Writer paths) with `${variableName}`.
 
 #### Message Builder Step
 
