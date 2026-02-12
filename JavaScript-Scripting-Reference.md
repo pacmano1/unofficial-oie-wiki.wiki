@@ -1,6 +1,6 @@
 # JavaScript Scripting Reference
 
-OIE uses the **Mozilla Rhino** JavaScript engine (configured for ES6 by default) for all scripting. JavaScript is used in transformers, filters, channel scripts, and connector scripts.
+OIE uses the **Mozilla Rhino** JavaScript engine for all scripting. The default language version is Rhino's `VERSION_DEFAULT`, but the version can be configured via server settings. JavaScript is used in transformers, filters, channel scripts, and connector scripts.
 
 ---
 
@@ -8,24 +8,24 @@ OIE uses the **Mozilla Rhino** JavaScript engine (configured for ES6 by default)
 
 | Context | When It Executes | Available Objects |
 |---|---|---|
-| **Preprocessor** | Before source transformer | `message` (raw string), `sourceMap`, `globalMap`, `globalChannelMap`, `configurationMap` |
-| **Source Filter** | During source processing | `msg` (parsed XML), `sourceMap`, maps, `connectorMessage` |
-| **Source Transformer** | During source processing | `msg`, `tmp`, `sourceMap`, maps, `connectorMessage` |
-| **Destination Filter** | Per destination | `msg`, maps, `connectorMessage`, `destinationSet` |
-| **Destination Transformer** | Per destination | `msg`, `tmp`, maps, `connectorMessage`, `responseMap` |
-| **Response Transformer** | After destination send | `msg`, `response`, maps |
-| **Postprocessor** | After all destinations | `message` (Message object), maps, `response` |
+| **Preprocessor** | Before source transformer | `message` (raw string), `connectorMessage`, `sourceMap`, `channelMap`, `responseMap`, `globalMap`, `globalChannelMap`, `configurationMap` |
+| **Source Filter** | During source processing | `msg` (parsed), `connectorMessage`, `sourceMap`, `connectorMap`, `channelMap`, `responseMap`, `destinationSet`, `globalMap`, `globalChannelMap`, `configurationMap` |
+| **Source Transformer** | During source processing | `msg`, `tmp`, `connectorMessage`, `sourceMap`, `connectorMap`, `channelMap`, `responseMap`, `destinationSet`, `globalMap`, `globalChannelMap`, `configurationMap` |
+| **Destination Filter** | Per destination | `msg`, `connectorMessage`, `sourceMap`, `connectorMap`, `channelMap`, `responseMap`, `globalMap`, `globalChannelMap`, `configurationMap` |
+| **Destination Transformer** | Per destination | `msg`, `tmp`, `connectorMessage`, `sourceMap`, `connectorMap`, `channelMap`, `responseMap`, `globalMap`, `globalChannelMap`, `configurationMap` |
+| **Response Transformer** | After destination send | `msg`, `response`, `connectorMessage`, `sourceMap`, `connectorMap`, `channelMap`, `responseMap`, `globalMap`, `globalChannelMap`, `configurationMap` |
+| **Postprocessor** | After all destinations | `message` (Message object), `sourceMap`, `channelMap`, `responseMap`, `globalMap`, `globalChannelMap`, `configurationMap` |
 | **Deploy Script** | On channel deploy | `globalMap`, `globalChannelMap`, `configurationMap` |
 | **Undeploy Script** | On channel undeploy | `globalMap`, `globalChannelMap`, `configurationMap` |
-| **Attachment Script** | During source processing | `message` (raw string), maps |
-| **Batch Script** | During source processing | `message` (raw string), maps |
+| **Attachment Script** | During source processing | `message` (raw string), `sourceMap`, `globalMap`, `globalChannelMap`, `configurationMap` |
+| **Batch Script** | During source processing | `reader`, `sourceMap`, `globalMap`, `globalChannelMap`, `configurationMap` |
 
 ---
 
 ## Core Objects
 
 ### Message (`msg`)
-The parsed message as an E4X XML object. Available in transformers and filters.
+The parsed message object, available in transformers and filters. The format depends on the inbound data type: E4X XML for HL7v2/XML, a JavaScript object for JSON, or a string for raw data.
 
 ```javascript
 // HL7 v2.x field access
@@ -53,7 +53,7 @@ tmp['MSH']['MSH.5']['MSH.5.1'] = 'NEW_RECEIVING_APP';
 ```
 
 ### Connector Message (`connectorMessage`)
-The full `ConnectorMessage` Java object with access to all content types, metadata, and status.
+The `ImmutableConnectorMessage` Java object with access to all content types, metadata, and status.
 
 ```javascript
 var rawContent = connectorMessage.getRawData();
@@ -69,7 +69,7 @@ Maps provide shared variable storage across the message lifecycle.
 
 | Map | Scope | Access |
 |---|---|---|
-| `sourceMap` | Current message, source only | Read-only |
+| `sourceMap` | Current message, source metadata | Read/write in most contexts; read-only in attachment and batch scripts |
 | `connectorMap` | Current message, current connector | Read/write in current connector scripts |
 | `channelMap` | Current message, all connectors | Read/write in all channel scripts |
 | `responseMap` | Current message, response data | Read/write; stores destination responses |
@@ -146,8 +146,8 @@ conn.close();
 
 ### HTTPUtil
 ```javascript
-// Utility methods for HTTP operations
-var headers = HTTPUtil.getTableFromHTTPHeaders(connectorMessage.getConnectorMapContent());
+// Parse HTTP headers into a Map
+var headers = HTTPUtil.parseHeaders(headerString);
 ```
 
 ### SMTPConnectionFactory
@@ -189,14 +189,18 @@ var errorResponse = ResponseFactory.getErrorResponse('Processing failed');
 ### DICOMUtil
 ```javascript
 // DICOM-specific utilities
-var tags = DICOMUtil.getDICOMTags(connectorMessage);
+var rawData = DICOMUtil.getDICOMRawData(connectorMessage);
+var rawBytes = DICOMUtil.getDICOMRawBytes(connectorMessage);
+var dicomMessage = DICOMUtil.getDICOMMessage(connectorMessage);
 ```
 
 ### HashUtil
 ```javascript
-// Generate hashes
-var md5 = HashUtil.generate('MD5', data);
-var sha256 = HashUtil.generate('SHA-256', data);
+// Generate SHA-256 hash (default algorithm)
+var hash = HashUtil.generate(data);
+
+// Generate hash with specific algorithm and encoding
+var md5 = HashUtil.generate(data, 'UTF-8', 'MD5');
 ```
 
 ### EncryptionUtil
@@ -218,13 +222,15 @@ logger.warn('Missing field PID.5');
 logger.error('Failed to process message', e);
 ```
 
-Logs are written according to the `log4j2.properties` configuration. Channel-specific loggers:
-- `transformer` - Transformer script logs
-- `filter` - Filter script logs
+Logs are written according to the `log4j2.properties` configuration. Script-specific logger names:
+- `filter` - Filter and transformer script logs
+- `response` - Response transformer logs
 - `preprocessor` - Preprocessor logs
 - `postprocessor` - Postprocessor logs
 - `deploy` / `undeploy` - Deploy/undeploy script logs
-- `db-connector` / `js-connector` - Connector-specific logs
+- `attachment` - Attachment script logs
+- `batch` - Batch script logs
+- `db-connector` / `js-connector` - Database and JavaScript connector logs
 
 ---
 
@@ -233,14 +239,17 @@ Logs are written according to the `log4j2.properties` configuration. Channel-spe
 Control which destinations process the current message:
 
 ```javascript
-// Remove a destination (skip it)
-destinationSet.remove([destinationName]);
+// Remove a destination by name or metadata ID (skip it)
+destinationSet.remove(destinationName);
 
-// Remove all except specified
-destinationSet.removeAllExcept([destinationName]);
+// Remove all except specified destination
+destinationSet.removeAllExcept(destinationName);
 
 // Remove all destinations
 destinationSet.removeAll();
+
+// Multiple destinations can be passed as a collection
+destinationSet.remove([destinationName1, destinationName2]);
 ```
 
 ---
