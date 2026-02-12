@@ -13,7 +13,7 @@ OIE (Open Integration Engine) is an open-source fork of Mirth Connect, created a
 Java 17 or later. The server launcher script automatically searches for a compatible runtime.
 
 ### What databases are supported?
-Apache Derby (embedded, default), PostgreSQL, MySQL, Oracle, SQL Server, and SQLite. See [Database Support](Database-Support) for details.
+Apache Derby (embedded, default), PostgreSQL, MySQL, Oracle, and SQL Server. See [Database Support](Database-Support) for details.
 
 ### Is OIE free to use?
 Yes. OIE is licensed under the Mozilla Public License 2.0 (MPL 2.0), which allows free use, modification, and distribution.
@@ -70,7 +70,7 @@ destinationSet.remove(['Destination 2']);
 ## Transformers and Scripts
 
 ### What is the difference between `msg` and `tmp`?
-`msg` is the parsed inbound message (read-only reference). `tmp` is the outbound message template that you modify to change what gets sent. Changes to `msg` affect how you read data; changes to `tmp` affect what is output.
+`msg` is the parsed inbound message. `tmp` is a copy of the outbound message template (if one is defined). Both variables can be modified in JavaScript. If a template is defined, the engine uses `tmp` as the transformer output; if no template is defined, the engine uses `msg` as the output.
 
 ### What JavaScript engine does OIE use?
 Mozilla Rhino, configured for ES6 by default (configurable via `rhino.languageversion` in `mirth.properties`).
@@ -137,7 +137,7 @@ Use an Attachment Handler to extract large content (images, documents) from the 
 ## Security
 
 ### How do I replace the self-signed TLS certificate?
-Use the **TLS Manager** web application at `http://<host>:8080/tls-manager/`, or manually import a CA-signed certificate into the keystore using Java's `keytool` utility.
+Use the **TLS Manager** web application at `https://<host>:8443/tls-manager/`, or manually import a CA-signed certificate into the keystore using Java's `keytool` utility.
 
 ### How do I encrypt the database password in mirth.properties?
 The server can store encrypted values in the keystore. Refer to the server's encryption settings in [Security and Compliance](Security-and-Compliance).
