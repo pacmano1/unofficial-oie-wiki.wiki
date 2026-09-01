@@ -52,6 +52,22 @@ As data travels through a channel, multiple snapshots of it are captured at diff
 
 > **Note:** Each destination receives a copy of the source's encoded data as its raw input. Destinations do **not** receive data from each other in a daisy-chain fashion — even with three destinations, every one of them gets the same source encoded output as their starting point.
 
+### Other Stored Content
+
+The content types above are the message payload at its various stages. The engine persists several other kinds of content alongside them, which is why maps and errors survive to be viewed in the Message Browser long after processing finished:
+
+| Content Type | Description |
+|---|---|
+| **Source Map** | The source map as it stood for this message |
+| **Connector Map** | The connector map for this connector message |
+| **Channel Map** | The channel map for this message |
+| **Response Map** | The response map, holding responses keyed by destination |
+| **Processing Error** | Errors raised during filtering, transformation, or dispatch |
+| **Postprocessor Error** | Errors raised by the postprocessor script |
+| **Response Error** | Errors raised while handling the destination's response |
+
+The three error types are stored separately rather than merged, so an error in the postprocessor is distinguishable from one thrown during transformation.
+
 ---
 
 ## Message Statuses
@@ -197,11 +213,24 @@ When a destination has queuing enabled:
    - **Thread count** (number of parallel queue processing threads)
 
 ### Queue Modes
+
+The **Queue Messages** setting on the destination offers three choices:
+
 | Mode | Behavior |
 |---|---|
-| **Queue on failure** | Attempt immediate send if the queue is empty; queue on failure |
-| **Always queue** | Always queue first, then send from queue thread |
-| **Never queue** | No queuing; retries still apply based on the retry count setting |
+| **Never** | No queuing. Retries still apply according to the retry count setting |
+| **On Failure** | Attempt an immediate send when the queue is empty, and queue only if that fails |
+| **Always** | Queue first, then send from the queue thread |
+
+> **Queueing depends on the message storage mode.** With storage set to Raw, Metadata, or Disabled, queueing is not supported, and the Administrator shows a warning next to the setting when On Failure or Always is selected. If you need queueing, the channel needs a fuller storage mode.
+
+Additional queue settings on the same panel:
+
+| Setting | Effect |
+|---|---|
+| **Thread Assignment Variable** | Groups queued messages onto threads by the value of a variable, so related messages keep their relative order. Only available when queueing is on and thread count is above 1 |
+| **Regenerate Template** | Rebuilds the destination's template from the message each time it is sent from the queue, rather than reusing what was built when it was queued |
+| **Include Filter/Transformer** | Re-runs the destination filter and transformer on each queue attempt instead of only on the first |
 
 ---
 

@@ -138,14 +138,19 @@ Each row returned by the query becomes an individual message.
 | **Use JavaScript** | Use JavaScript instead of SQL for complex operations |
 
 ### Supported Database Drivers
-| Driver | Class |
-|---|---|
-| MySQL | `com.mysql.cj.jdbc.Driver` |
-| PostgreSQL | `org.postgresql.Driver` |
-| Oracle | `oracle.jdbc.driver.OracleDriver` |
-| SQL Server (jTDS) | `net.sourceforge.jtds.jdbc.Driver` |
-| Microsoft SQL Server | `com.microsoft.sqlserver.jdbc.SQLServerDriver` |
-| SQLite | `org.sqlite.JDBC` |
+
+These are the drivers declared in `conf/dbdrivers.xml`, which is also where you add your own.
+
+| Driver | Class | URL Template |
+|---|---|---|
+| MySQL | `com.mysql.cj.jdbc.Driver` | `jdbc:mysql://host:port/dbname` |
+| Oracle | `oracle.jdbc.driver.OracleDriver` | `jdbc:oracle:thin:@host:port:dbname` |
+| PostgreSQL | `org.postgresql.Driver` | `jdbc:postgresql://host:port/dbname` |
+| SQL Server/Sybase (jTDS) | `net.sourceforge.jtds.jdbc.Driver` | `jdbc:jtds:sqlserver://host:port/dbname` |
+| Microsoft SQL Server | `com.microsoft.sqlserver.jdbc.SQLServerDriver` | `jdbc:sqlserver://host:port;databaseName=dbname` |
+| SQLite | `org.sqlite.JDBC` | `jdbc:sqlite:dbfile.db` |
+
+> These are the databases a channel can *read from and write to*. They are not the same set OIE supports for its own message repository — see [Database Support](Database-Support) for that. SQLite, for instance, is available to channels but is not a supported backing store for OIE itself.
 
 ---
 

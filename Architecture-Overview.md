@@ -173,6 +173,7 @@ Four special scripts are associated with each channel:
 ## Administration Interfaces
 
 - **Administrator** — A Java Swing desktop client for managing channels, viewing messages, configuring settings, and monitoring the system. Connects to the server over HTTPS using a RESTful API. Requires a compatible launcher such as Ballista or the NextGen™ Connect Administrator Launcher (MCAL).
+- **[Web Administrator](Web-Administrator)** — A browser-based administrator installed as the Web Support extension and served by the engine's own embedded Jetty. Read/write against the same REST API, so it and the desktop client can be used against one engine at the same time. Requires 4.6.0.
 - **Command Line Interface (CLI)** — A terminal-based client for scripting and headless administration. Uses the same REST API as the Administrator.
 
 ---
@@ -186,6 +187,6 @@ OIE uses a plugin architecture where connectors, data types, and other features 
 - **Server Plugins** — Background services and event handlers
 - **Transmission Mode Providers** — Frame-level protocol handling (e.g., MLLP)
 
-Additional connectors and features are available as commercial extensions.
+Extensions are discovered at runtime, so one install serves both the desktop and web administrators. A growing set of open source extensions is available beyond those bundled with the engine — see [Plugins and Extensions](Plugins-and-Extensions).
 
 [Back to Home](Home)

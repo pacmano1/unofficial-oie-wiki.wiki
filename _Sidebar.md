@@ -10,6 +10,7 @@
 **First Steps**
 - [Quick Start Tutorial](Quick-Start-Tutorial)
 - [Administrator GUI](Administrator-GUI)
+- [Web Administrator](Web-Administrator)
 - [Dashboard and Monitoring](Dashboard-and-Monitoring)
 
 **Understanding OIE**

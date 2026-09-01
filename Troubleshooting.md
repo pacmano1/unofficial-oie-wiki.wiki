@@ -68,7 +68,7 @@ Common issues and solutions when running OIE.
 
 **Solution:**
 1. Self-signed certificates trigger browser warnings - click through to continue
-2. For production, install a CA-signed certificate into the keystore (or use the [TLS Manager plugin](https://github.com/NovaMap-Health/oie-tls-manager) if installed)
+2. For production, install a CA-signed certificate into the keystore (or use the [TLS Manager plugin](https://github.com/NovaMap-Health/tls-manager-plugin) if installed)
 3. Ensure `https.client.protocols` includes protocols supported by the client
 
 ### Login Fails

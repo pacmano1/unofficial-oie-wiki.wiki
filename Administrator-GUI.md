@@ -2,6 +2,8 @@
 
 The Administrator is a Java-based desktop application for managing and configuring your OIE server. It provides a graphical interface for building channels, monitoring message traffic, managing users, and adjusting server settings.
 
+> As of 4.6.0 this is no longer the only graphical option. The [Web Administrator](Web-Administrator) does the same job in a browser, and both can be pointed at the same engine at the same time.
+
 ---
 
 ## Launching the Administrator

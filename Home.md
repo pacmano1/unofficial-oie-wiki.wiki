@@ -14,6 +14,7 @@ Welcome to the **Open Integration Engine (OIE)** documentation wiki. OIE is an o
 ### First Steps
 - [Quick Start Tutorial](Quick-Start-Tutorial) - Get your first channel running in minutes
 - [Administrator GUI](Administrator-GUI) - Using the desktop Administrator client
+- [Web Administrator](Web-Administrator) - Administering OIE from a browser
 - [Dashboard and Monitoring](Dashboard-and-Monitoring) - Real-time monitoring, statistics, and alerts
 
 ### Understanding OIE

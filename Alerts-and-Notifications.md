@@ -82,6 +82,7 @@ These variables can be used in the Subject and Template fields:
 | `${alertId}` | The alert's unique ID |
 | `${alertName}` | The alert's name |
 | `${serverId}` | The server's unique ID |
+| `${serverName}` | The configured server name. Useful for telling instances apart when several report into the same inbox (added in 4.6.0) |
 | `${date}` | A Velocity DateTool object — use `${date.get('yyyy-MM-dd HH:mm:ss')}` for formatted output |
 | `${systemTime}` | The time the error occurred, as a Unix epoch value in milliseconds |
 | `${error}` | The full error output including error type, source line, message, and stack trace |

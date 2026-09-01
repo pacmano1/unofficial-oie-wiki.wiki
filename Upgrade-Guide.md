@@ -155,4 +155,23 @@ Some version upgrades include significant database schema changes. These migrati
 
 Check the [GitHub Releases](https://github.com/OpenIntegrationEngine/engine/releases) page for version-specific upgrade instructions, known issues, and migration notes.
 
+### Upgrading to 4.6.0
+
+Four changes in 4.6.0 can break a working installation or change behavior silently. Read these before upgrading.
+
+**Java 17 is the minimum.** Older JVMs are no longer supported. Later Java LTS releases should work but are not officially tested, so a server pinned to Java 11 needs its runtime updated first.
+
+**Xerces and xml-apis have been removed.** Custom code that imports `org.apache.xerces.*` directly will fail to load. Migrate those imports to `javax.xml.parsers.*` and `org.xml.sax.*`. This affects code templates, channel scripts, and custom extensions alike, so search your scripts for the old package before you upgrade rather than after.
+
+**Logins are case-insensitive by default.** `admin`, `Admin`, and `ADMIN` now resolve to the same account. Existing accounts that relied on case-sensitive usernames continue to work through a compatibility path, but two accounts differing only in case are worth resolving before the upgrade rather than discovering afterward.
+
+**HTTP parameter map ordering is now preserved.** Previously the order was non-deterministic. Any script that happened to depend on the old ordering, deliberately or not, may behave differently.
+
+Two operational notes:
+
+- Installers remove the prior release as part of the upgrade, preserving the directories that must survive it, including `appdata`, `conf`, `extensions`, and `logs`.
+- The release remediates 24 known CVEs (1 critical, 10 high, 12 medium, 1 low) through dependency upgrades, among them log4j, the PostgreSQL JDBC driver, jSch, commons-lang3, and commons-text. That makes it a security upgrade, not only a feature one.
+
+The full release notes, including the complete dependency and CVE list, are published with the [v4.6.0 release](https://github.com/OpenIntegrationEngine/engine/releases/tag/v4.6.0).
+
 [Back to Home](Home)

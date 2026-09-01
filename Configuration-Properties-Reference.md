@@ -170,6 +170,6 @@ These properties are not present in the shipped `mirth.properties` file but are 
 
 | Property | Default | Description |
 |---|---|---|
-| `version` | `4.5.2` | Schema version (migration tracking; do not modify) |
+| `version` | `4.6.0` | The version this configuration was last written by, used to drive migration on startup. Do not modify. Ships matching the release, so a 4.6.0 server writes `4.6.0` |
 
 [Back to Home](Home)

@@ -26,7 +26,10 @@ Yes. OIE is licensed under the Mozilla Public License 2.0 (MPL 2.0), which allow
 Username: `admin`, Password: `admin`. Change this immediately after first login.
 
 ### What are the default ports?
-HTTP: `8080` (web server/launch page), HTTPS: `8443` (REST API/Administrator connections).
+HTTP: `8080` (web server/launch page), HTTPS: `8443` (REST API/Administrator connections). The [Web Administrator](Web-Administrator), when installed, is served on the same `8443` rather than a port of its own.
+
+### Do I have to use the desktop Administrator?
+No. As of 4.6.0 the [Web Administrator](Web-Administrator) provides the same administration in a browser, installed as the Web Support extension. Both clients work against the same engine simultaneously, so there is no cutover. Scripted and headless administration goes through the [CLI](Command-Line-Interface) or the [REST API](REST-API).
 
 ### Should I use Derby in production?
 No. Derby is suitable for development and evaluation. For production, use PostgreSQL, MySQL, Oracle, or SQL Server. See [Database Support](Database-Support).

@@ -19,6 +19,20 @@ password=admin
 version=0.0.0
 ```
 
+### Environment Variable Substitution
+
+As of 4.6.0 the config file is read through Apache Commons Configuration2, which performs variable interpolation. Environment variables can be referenced with `${env:VARIABLE_NAME}`:
+
+```properties
+address=${env:OIE_SERVER_URL}
+user=${env:OIE_USER}
+password=${env:OIE_PASSWORD}
+```
+
+This keeps credentials out of the file itself, which matters because the CLI config otherwise stores a password in plain text.
+
+> **Note on `-c`:** if you point at a config file explicitly with `-c` and it cannot be loaded, the CLI reports the failure and exits with status 2. If you rely on the default path and that file cannot be loaded, the CLI continues silently, and you will only find out when it complains that address, user, and password are missing.
+
 ---
 
 ## Launching the CLI
