@@ -17,7 +17,7 @@ Navigate to **Settings > Data Pruner** in the Administrator.
 |---|---|
 | **Enabled** | Enable/disable the data pruner (disabled by default) |
 | **Pruning Schedule** | Interval, daily time, or cron expression for when pruning runs |
-| **Pruning Block Size** | Number of messages processed per pruning batch (default 1000; range 50–10000) |
+| **Pruning Block Size** | Number of messages processed per pruning batch (default 1000; range 50 to 10000) |
 | **Archiving Enabled** | Enable message archiving before pruning (disabled by default) |
 | **Archiver Block Size** | Number of messages per archiver batch (default 50; max 1000) |
 | **Include Attachments** | Include message attachments in archives (disabled by default) |

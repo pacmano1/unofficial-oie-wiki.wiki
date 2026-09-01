@@ -150,7 +150,7 @@ These are the drivers declared in `conf/dbdrivers.xml`, which is also where you 
 | Microsoft SQL Server | `com.microsoft.sqlserver.jdbc.SQLServerDriver` | `jdbc:sqlserver://host:port;databaseName=dbname` |
 | SQLite | `org.sqlite.JDBC` | `jdbc:sqlite:dbfile.db` |
 
-> These are the databases a channel can *read from and write to*. They are not the same set OIE supports for its own message repository — see [Database Support](Database-Support) for that. SQLite, for instance, is available to channels but is not a supported backing store for OIE itself.
+> These are the databases a channel can *read from and write to*. They are not the same set OIE supports for its own message repository. See [Database Support](Database-Support) for that. SQLite, for instance, is available to channels but is not a supported backing store for OIE itself.
 
 ---
 

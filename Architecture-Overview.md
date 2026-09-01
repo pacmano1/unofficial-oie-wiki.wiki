@@ -24,8 +24,8 @@ Each channel has general properties including a unique ID, name, and description
 
 A channel consists of multiple **connectors**:
 
-- **Source Connector** — Gets data into OIE from an external system. Every channel has exactly one source connector. Source connectors may also include a **source queue** (when ON, messages are queued and a response is sent immediately before processing completes), a **batch processor** (to split incoming data into multiple messages), a **response selector** (to choose which response to return), and a **max processing threads** setting (to control concurrent processing).
-- **Destination Connectors** — Sends data out to external systems. A channel has at least one, and may have multiple destination connectors. Each destination has an **enabled** flag and a **wait for previous destination** setting that determines its chain membership. Destinations also include a **response transformer** for processing responses received from external systems.
+- **Source Connector**. Gets data into OIE from an external system. Every channel has exactly one source connector. Source connectors may also include a **source queue** (when ON, messages are queued and a response is sent immediately before processing completes), a **batch processor** (to split incoming data into multiple messages), a **response selector** (to choose which response to return), and a **max processing threads** setting (to control concurrent processing).
+- **Destination Connectors**. Sends data out to external systems. A channel has at least one, and may have multiple destination connectors. Each destination has an **enabled** flag and a **wait for previous destination** setting that determines its chain membership. Destinations also include a **response transformer** for processing responses received from external systems.
 
 For example, you may receive data over HTTP, then write it out to a file **and** insert pieces of it into a database.
 
@@ -79,7 +79,7 @@ The raw inbound message enters OIE, is received by the source connector, filtere
 4. The post-attachment-handler content is stored as *raw* data
 5. Content runs through the preprocessor script and is stored as *processed raw* data
 6. Content is serialized to the internal representation of the **inbound data type** (e.g., XML)
-7. Content runs through the filter — accepted or filtered. If filtered, flow jumps directly to the Final Processing Steps.
+7. Content runs through the filter and is either accepted or filtered. If filtered, flow jumps directly to the Final Processing Steps.
 8. Content runs through the transformer, where it may be modified
 9. Post-transformer content is stored as *transformed* data
 10. Content is deserialized from the **outbound data type** into the actual outbound format
@@ -94,7 +94,7 @@ These steps are repeated for each destination connector that a message flows thr
 
 1. The encoded content from the source connector is used as *raw* data
 2. Content is serialized to the internal representation of the **inbound data type**
-3. Content runs through the filter — accepted or filtered. If filtered, flow stops for this destination. If there are more destinations in the current chain, these steps repeat for the next one. Otherwise, flow proceeds to the Final Processing Steps.
+3. Content runs through the filter and is either accepted or filtered. If filtered, flow stops for this destination. If there are more destinations in the current chain, these steps repeat for the next one. Otherwise, flow proceeds to the Final Processing Steps.
 4. Content runs through the transformer, where it may be modified
 5. Post-transformer content is stored as *transformed* data
 6. Content is deserialized from the **outbound data type** into the actual outbound format
@@ -127,7 +127,7 @@ A channel's destinations are grouped into one or more **destination chains**. Ea
 
 ### Messages and Connector Messages
 
-A **message** refers to a single overall dispatch of data through the source connector and destination connectors within a channel. Messages are further divided into **connector messages** — the portions of the message that flow through a single connector. For example, a channel with two destinations will have three connector messages per message: one for the source connector and one for each destination.
+A **message** refers to a single overall dispatch of data through the source connector and destination connectors within a channel. Messages are further divided into **connector messages**, the portions of the message that flow through a single connector. For example, a channel with two destinations will have three connector messages per message: one for the source connector and one for each destination.
 
 Messages do not always correspond 1-to-1 with incoming data. If a source connector has a batch processor enabled, a single incoming file containing 100 HL7 v2.x messages could be split and processed as 100 separate messages.
 
@@ -135,11 +135,11 @@ Messages do not always correspond 1-to-1 with incoming data. If a source connect
 
 Each message carries metadata used for tracking and diagnostics:
 
-- **Message ID** — A unique integer ID per channel, used to group connector messages together in the message browser.
-- **Connector Metadata ID** — Each connector has its own ID. The source connector is always 0. Destination connectors start at 1 and increment for each destination added.
-- **Status** — The current processing state of each connector message (e.g., RECEIVED, QUEUED, SENT, ERROR).
-- **Timestamps** — Every connector message stores a **received date**. Destination connectors also store **send date** and **response date**. Comparing these timestamps helps diagnose performance issues.
-- **Custom Metadata Columns** — User-defined columns that extract data from messages for display and searching in the message browser.
+- **Message ID**. A unique integer ID per channel, used to group connector messages together in the message browser.
+- **Connector Metadata ID**. Each connector has its own ID. The source connector is always 0. Destination connectors start at 1 and increment for each destination added.
+- **Status**. The current processing state of each connector message (e.g., RECEIVED, QUEUED, SENT, ERROR).
+- **Timestamps**. Every connector message stores a **received date**. Destination connectors also store **send date** and **response date**. Comparing these timestamps helps diagnose performance issues.
+- **Custom Metadata Columns**. User-defined columns that extract data from messages for display and searching in the message browser.
 
 ### Message Content Types
 
@@ -149,7 +149,7 @@ As a message flows through a channel, different versions of the data are stored 
 
 **Destination connector:** Raw, Transformed, Encoded, Sent, Response, Response Transformed, Processed Response
 
-> **Note:** When a message flows from the source to destination connectors, the source's Encoded Data becomes the Raw Data for each destination. Raw Data is **not** daisy-chained from destination to destination — every destination receives the same source Encoded Data as its starting point.
+> **Note:** When a message flows from the source to destination connectors, the source's Encoded Data becomes the Raw Data for each destination. Raw Data is **not** daisy-chained from destination to destination. Every destination receives the same source Encoded Data as its starting point.
 
 ### Message Attachments
 
@@ -163,18 +163,18 @@ See [Message Processing](Message-Processing) for details.
 
 Four special scripts are associated with each channel:
 
-- **Deploy Script** — Runs once right before a channel is deployed.
-- **Preprocessor Script** — Runs once for every message, after the attachment handler has optionally extracted data, but before the source filter/transformer. Used to modify the incoming message.
-- **Post Processor Script** — Runs once for every message, after the source connector and all destinations have completed (excluding asynchronous processes like the destination queue), but before a response is sent back to the originating system. Has access to responses from all executed destinations and can return a custom response for the source connector to use.
-- **Undeploy Script** — Runs once right before a channel is undeployed.
+- **Deploy Script**. Runs once right before a channel is deployed.
+- **Preprocessor Script**. Runs once for every message, after the attachment handler has optionally extracted data, but before the source filter/transformer. Used to modify the incoming message.
+- **Post Processor Script**. Runs once for every message, after the source connector and all destinations have completed (excluding asynchronous processes like the destination queue), but before a response is sent back to the originating system. Has access to responses from all executed destinations and can return a custom response for the source connector to use.
+- **Undeploy Script**. Runs once right before a channel is undeployed.
 
 ---
 
 ## Administration Interfaces
 
-- **Administrator** — A Java Swing desktop client for managing channels, viewing messages, configuring settings, and monitoring the system. Connects to the server over HTTPS using a RESTful API. Requires a compatible launcher such as Ballista or the NextGen™ Connect Administrator Launcher (MCAL).
-- **[Web Administrator](Web-Administrator)** — A browser-based administrator installed as the Web Support extension and served by the engine's own embedded Jetty. Read/write against the same REST API, so it and the desktop client can be used against one engine at the same time. Requires 4.6.0.
-- **Command Line Interface (CLI)** — A terminal-based client for scripting and headless administration. Uses the same REST API as the Administrator.
+- **Administrator**. A Java Swing desktop client for managing channels, viewing messages, configuring settings, and monitoring the system. Connects to the server over HTTPS using a RESTful API. Requires a compatible launcher such as Ballista or the NextGen™ Connect Administrator Launcher (MCAL).
+- **[Web Administrator](Web-Administrator)**. A browser-based administrator installed as the Web Support extension and served by the engine's own embedded Jetty. Read/write against the same REST API, so it and the desktop client can be used against one engine at the same time. Requires 4.6.0.
+- **Command Line Interface (CLI)**. A terminal-based client for scripting and headless administration. Uses the same REST API as the Administrator.
 
 ---
 
@@ -182,11 +182,11 @@ Four special scripts are associated with each channel:
 
 OIE uses a plugin architecture where connectors, data types, and other features are loaded as extensions. Extension types include:
 
-- **Connectors** — Source and destination communication protocols
-- **Data Type Plugins** — Message format parsers and serializers
-- **Server Plugins** — Background services and event handlers
-- **Transmission Mode Providers** — Frame-level protocol handling (e.g., MLLP)
+- **Connectors**. Source and destination communication protocols
+- **Data Type Plugins**. Message format parsers and serializers
+- **Server Plugins**. Background services and event handlers
+- **Transmission Mode Providers**. Frame-level protocol handling (e.g., MLLP)
 
-Extensions are discovered at runtime, so one install serves both the desktop and web administrators. A growing set of open source extensions is available beyond those bundled with the engine — see [Plugins and Extensions](Plugins-and-Extensions).
+Extensions are discovered at runtime, so one install serves both the desktop and web administrators. A growing set of open source extensions is available beyond those bundled with the engine. See [Plugins and Extensions](Plugins-and-Extensions).
 
 [Back to Home](Home)

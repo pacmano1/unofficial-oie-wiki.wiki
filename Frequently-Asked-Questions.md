@@ -85,7 +85,7 @@ var uuid = java.util.UUID.randomUUID().toString();
 ```
 
 ### What is E4X?
-ECMAScript for XML — the syntax used to access and manipulate XML message content in transformers. Regardless of the original data type, messages are represented as XML internally:
+ECMAScript for XML, the syntax used to access and manipulate XML message content in transformers. Regardless of the original data type, messages are represented as XML internally:
 ```javascript
 var value = msg['PID']['PID.5']['PID.5.1'].toString();
 ```

@@ -1,6 +1,6 @@
 # User Management
 
-OIE maintains its own user accounts for anyone who needs to log in — whether through the Administrator GUI, the Command Line Interface, or the REST API. The Users view lets you create, edit, and remove these accounts. Role-Based Access Control is available as a commercial extension for restricting specific operations to designated user roles.
+OIE maintains its own user accounts for anyone who needs to log in, whether through the Administrator GUI, the Command Line Interface, or the REST API. The Users view lets you create, edit, and remove these accounts. Role-Based Access Control is available as a commercial extension for restricting specific operations to designated user roles.
 
 ---
 
@@ -58,7 +58,7 @@ Open the Users view by clicking **Users** in the main navigation panel. The tabl
 
 1. Select the user in the table
 2. Click **Edit User** in the task panel (or double-click the user row)
-3. Modify any fields as needed — the Username field is editable, but the new name must be unique
+3. Modify any fields as needed. The Username field is editable, but the new name must be unique
 4. Click **Finish**
 
 ### Deleting a User
@@ -123,6 +123,6 @@ When you log in for the first time after a fresh installation, OIE presents a we
 
 ## Username Behavior
 
-Usernames are case-insensitive by default — `Admin`, `admin`, and `ADMIN` all refer to the same account. A username can be changed after creation through the Edit User dialog, but the new name must be unique.
+Usernames are case-insensitive by default: `Admin`, `admin`, and `ADMIN` all refer to the same account. A username can be changed after creation through the Edit User dialog, but the new name must be unique.
 
 [Back to Home](Home)

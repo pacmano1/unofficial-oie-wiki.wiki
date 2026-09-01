@@ -6,15 +6,15 @@ Filters and transformers are the core tools for controlling message flow and sha
 
 ## About Filters
 
-Filters act as gatekeepers on connectors. They evaluate a message and produce a boolean result — **true** means the message is **accepted** and continues, **false** means the message is **filtered** and stops.
+Filters act as gatekeepers on connectors. They evaluate a message and produce a boolean result: **true** means the message is **accepted** and continues, **false** means the message is **filtered** and stops.
 
 Both source and destination connectors can have filters:
-- When a source filter rejects a message, it never reaches any destination — processing halts entirely.
+- When a source filter rejects a message, it never reaches any destination, processing halts entirely.
 - When a destination filter rejects a message, that particular destination skips it, but other destinations on the channel may still process it.
 
 ### Filter Rules
 
-A filter contains one or more **rules** connected by **operators** — either **AND** or **OR**. Standard boolean precedence applies, meaning AND binds more tightly than OR. For instance:
+A filter contains one or more **rules** connected by **operators**, either **AND** or **OR**. Standard boolean precedence applies, meaning AND binds more tightly than OR. For instance:
 
 > Rule 1 **OR** Rule 2 **AND** Rule 3
 
@@ -53,7 +53,7 @@ return allowedFacilities.indexOf(facility) !== -1;
 
 ## About Transformers
 
-Transformers handle the work of reshaping messages — changing field values, converting between formats, and pulling out data for use later in the pipeline. Like filters, they can be placed on both source and destination connectors.
+Transformers handle the work of reshaping messages, changing field values, converting between formats, and pulling out data for use later in the pipeline. Like filters, they can be placed on both source and destination connectors.
 
 Every transformer has an **inbound data type** and an **outbound data type**. When these are the same (e.g., HL7 v2.x in and HL7 v2.x out), you are modifying a message in place. When they differ (e.g., HL7 v2.x in and JSON out), you are performing a format conversion. See [Data Types and Formats](Data-Types-and-Formats) for more.
 
@@ -61,11 +61,11 @@ Transformers are made up of individual **steps**, each performing a specific act
 
 ### The "msg" Object
 
-Same as in filters — the parsed internal representation of the incoming message.
+Same as in filters: the parsed internal representation of the incoming message.
 
 ### The "tmp" Object
 
-When a transformer has an outbound template configured, a second variable called **tmp** becomes available. It holds the parsed form of that template. You use `tmp` when building an outbound message in a different format — for example, reading fields from `msg` (the incoming HL7 v2.x message) and placing them into `tmp` (a JSON template). It can also be used to cherry-pick just the fields you need from the inbound message rather than forwarding everything.
+When a transformer has an outbound template configured, a second variable called **tmp** becomes available. It holds the parsed form of that template. You use `tmp` when building an outbound message in a different format. For example, reading fields from `msg` (the incoming HL7 v2.x message) and placing them into `tmp` (a JSON template). It can also be used to cherry-pick just the fields you need from the inbound message rather than forwarding everything.
 
 ### Transformer Step Types
 
@@ -88,7 +88,7 @@ Pulls a value from the message and saves it as a variable.
 | **Variable** | The name under which the value is stored |
 | **Mapping** | The expression to evaluate (e.g. `msg['PID']['PID.3']['PID.3.1'].toString()`) |
 | **Default Value** | Fallback value when the mapping returns empty |
-| **Scope** | Which map to store the variable in — Channel Map (default), Connector Map, Global Channel Map, Global Map, or Response Map |
+| **Scope** | Which map to store the variable in: Channel Map (default), Connector Map, Global Channel Map, Global Map, or Response Map |
 
 Once mapped, the variable can be accessed in JavaScript using the corresponding map object (e.g., `channelMap.get('variableName')` for Channel Map scope) and in Velocity template fields (such as File Writer paths) with `${variableName}`.
 
@@ -99,7 +99,7 @@ Assigns a value to a field in the outbound template.
 | Field | Description |
 |---|---|
 | **Message Segment** | The target field in the outbound message (drag from the message tree) |
-| **Mapping** | The value to assign — can be a literal, an expression, or a variable reference (e.g. `channelMap.get('variableName')`) |
+| **Mapping** | The value to assign. Can be a literal, an expression, or a variable reference (e.g. `channelMap.get('variableName')`) |
 
 #### JavaScript Step
 
@@ -130,9 +130,9 @@ Handles repeating segments or elements:
 
 Response transformers are a specialized variant that only exists on destination connectors. Rather than operating on the channel's message data, they work on the reply that comes back from the external system after a destination dispatches its payload.
 
-In addition to the response content itself, a destination response includes a **status** (e.g., SENT, ERROR), a **status message**, and an **error message**. A response transformer can modify any of these. A common use case is overriding an ERROR status — if your custom logic determines that the response is actually acceptable, you can change the status to SENT.
+In addition to the response content itself, a destination response includes a **status** (e.g., SENT, ERROR), a **status message**, and an **error message**. A response transformer can modify any of these. A common use case is overriding an ERROR status. If your custom logic determines that the response is actually acceptable, you can change the status to SENT.
 
-> **Note:** A response transformer only runs when there is actual response data to work with. If, for instance, an HTTP Sender cannot establish a connection at all, no response exists and the transformer is skipped. The exception is when the response inbound data type is set to Raw — since Raw requires no parsing, the response transformer will always fire regardless of whether response data was received.
+> **Note:** A response transformer only runs when there is actual response data to work with. If, for instance, an HTTP Sender cannot establish a connection at all, no response exists and the transformer is skipped. The exception is when the response inbound data type is set to Raw. Since Raw requires no parsing, the response transformer will always fire regardless of whether response data was received.
 
 ---
 

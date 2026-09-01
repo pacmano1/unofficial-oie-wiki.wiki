@@ -1,6 +1,6 @@
 # Dashboard and Monitoring
 
-The Dashboard is the first view you see after logging into the Administrator. It provides a live overview of every deployed channel — their running state, message throughput, and connection activity — and gives you quick access to start, stop, and manage channels.
+The Dashboard is the first view you see after logging into the Administrator. It provides a live overview of every deployed channel, covering running state, message throughput, and connection activity, with quick access to start, stop, and manage them.
 
 ---
 
@@ -100,15 +100,15 @@ Tags appear as colored text bubbles next to channel names by default. Use the co
 
 ### Current vs. Lifetime
 
-- **Current Statistics** — Counts since the statistics were last reset. This is the default view.
-- **Lifetime Statistics** — Cumulative totals across all deployments.
+- **Current Statistics**. Counts since the statistics were last reset. This is the default view.
+- **Lifetime Statistics**. Cumulative totals across all deployments.
 
 Toggle between the two using the radio buttons at the bottom of the dashboard table.
 
 ### Resetting Statistics
 
-- **Current statistics** — Select the channel and click **Clear Statistics** in the task panel
-- **Lifetime statistics** — Can be reset from the Server Settings tab
+- **Current statistics**. Select the channel and click **Clear Statistics** in the task panel
+- **Lifetime statistics**. Can be reset from the Server Settings tab
 
 ---
 
@@ -121,12 +121,12 @@ The **Server Log** tab (below the dashboard table) mirrors the most recent entri
 - The originating class/category and line number (when available)
 - The log message itself
 
-Long messages are truncated in the table — double-click an entry to see the full text in a separate window.
+Long messages are truncated in the table. Double-click an entry to see the full text in a separate window.
 
 Controls:
-- **Log Size** (bottom-right) — Adjust how many entries to keep in the tab (default 50). New entries push out the oldest.
-- **Start/Pause** button (bottom-left) — Freezes the log display so entries are not rotated out while you inspect them
-- **X** button (bottom-left) — Clears all entries currently displayed
+- **Log Size** (bottom-right). Adjust how many entries to keep in the tab (default 50). New entries push out the oldest.
+- **Start/Pause** button (bottom-left). Freezes the log display so entries are not rotated out while you inspect them
+- **X** button (bottom-left). Clears all entries currently displayed
 
 ---
 
@@ -244,8 +244,8 @@ Filter events by date range, name text, severity level (Information, Warning, Er
 
 ### Event Tasks
 
-- **Refresh** — Reload within the current search (preserves page position)
-- **Export All Events** — Write all events to a text file in the server's exports directory
+- **Refresh**. Reload within the current search (preserves page position)
+- **Export All Events**. Write all events to a text file in the server's exports directory
 
 ### PHI Events
 

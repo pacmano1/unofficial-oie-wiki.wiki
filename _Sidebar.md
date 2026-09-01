@@ -47,6 +47,7 @@
 
 **Security & Extensions**
 - [Security and Compliance](Security-and-Compliance)
+- [Security Posture and Hardening](Security-Posture-and-Hardening)
 - [Plugins and Extensions](Plugins-and-Extensions)
 
 **Reference**

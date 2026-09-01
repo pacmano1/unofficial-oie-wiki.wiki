@@ -1,6 +1,6 @@
 # Unofficial Open Integration Engine Wiki
 
-Welcome to the **Open Integration Engine (OIE)** documentation wiki. OIE is an open-source healthcare integration engine forked from Mirth Connect™, designed to facilitate seamless interoperability between disparate healthcare systems.
+Welcome to the **Open Integration Engine (OIE)** documentation wiki. OIE is an open source healthcare integration engine forked from Mirth Connect™. It moves messages between healthcare systems that would otherwise have no way to talk to each other.
 
 ---
 
@@ -51,6 +51,7 @@ Welcome to the **Open Integration Engine (OIE)** documentation wiki. OIE is an o
 
 ### Security & Extensions
 - [Security and Compliance](Security-and-Compliance) - TLS, HIPAA, and security hardening
+- [Security Posture and Hardening](Security-Posture-and-Hardening) - Threat boundary, design properties, disclosure, and the hardening checklist
 - [Plugins and Extensions](Plugins-and-Extensions) - Available plugins and how to install them
 
 ### Reference

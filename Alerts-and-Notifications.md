@@ -1,12 +1,12 @@
 # Alerts and Notifications
 
-OIE includes a built-in, error-driven alerting system that watches for problems on selected channels and takes action when they occur — typically sending an email or routing data to another channel.
+OIE includes a built-in, error-driven alerting system that watches for problems on selected channels and takes action when they occur, typically sending an email or routing data to another channel.
 
 ---
 
 ## How Alerts Work
 
-An alert is a background process that watches for specific categories of errors on the channels and connectors you choose. When a matching error occurs, the alert fires all of its configured actions — sending emails, notifying users, or dispatching a message to a designated channel.
+An alert is a background process that watches for specific categories of errors on the channels and connectors you choose. When a matching error occurs, the alert fires all of its configured actions, sending emails, notifying users, or dispatching a message to a designated channel.
 
 The **Alerts** view in the main navigation shows a summary table of all configured alerts:
 
@@ -36,7 +36,7 @@ Choose which categories of error should trigger the alert. You can select one or
 | **Filter** | Errors thrown by a source or destination filter rule |
 | **Transformer** | Errors thrown by a source or destination transformer step |
 | **User Defined Transformer** | Errors dispatched by a manual call to `alerts.sendAlert(errorMessage)` from any script |
-| **Response Validation** | Errors from destination response validation — for example, receiving an HL7 NACK |
+| **Response Validation** | Errors from destination response validation. For example, receiving an HL7 NACK |
 | **Response Transformer** | Errors from a destination's response transformer step |
 | **Attachment Handler** | Errors from the attachment handler |
 | **Deploy Script** | Errors from a channel's deploy script |
@@ -44,16 +44,16 @@ Choose which categories of error should trigger the alert. You can select one or
 | **Postprocessor Script** | Errors from a global or channel postprocessor script |
 | **Undeploy Script** | Errors from a channel's undeploy script |
 
-You can optionally provide a **regex pattern** that is matched against the full error output — a composite string that includes the error type, error source line (if available), the custom error message, and the exception stack trace. Only errors whose combined output matches the regex will trigger the alert.
+You can optionally provide a **regex pattern** that is matched against the full error output, a composite string that includes the error type, error source line (if available), the custom error message, and the exception stack trace. Only errors whose combined output matches the regex will trigger the alert.
 
 ### Channel and Connector Selection
 
-The channel tree lets you pick exactly which channels and connectors the alert should monitor. You can enable or disable individual connectors within a channel — for example, watching only the source connector and ignoring destinations.
+The channel tree lets you pick exactly which channels and connectors the alert should monitor. You can enable or disable individual connectors within a channel. For example, watching only the source connector and ignoring destinations.
 
 Two special entries are available:
 
-- **[New Channels]** — Automatically include any channel created after the alert was set up
-- **[New Destinations]** — Automatically include any new destination added to an already-monitored channel
+- **[New Channels]**. Automatically include any channel created after the alert was set up
+- **[New Destinations]**. Automatically include any new destination added to an already-monitored channel
 
 Use the **Filter** field above the tree to search channels by name, and the **Enable** / **Disable** buttons to toggle selection in bulk.
 
@@ -83,7 +83,7 @@ These variables can be used in the Subject and Template fields:
 | `${alertName}` | The alert's name |
 | `${serverId}` | The server's unique ID |
 | `${serverName}` | The configured server name. Useful for telling instances apart when several report into the same inbox (added in 4.6.0) |
-| `${date}` | A Velocity DateTool object — use `${date.get('yyyy-MM-dd HH:mm:ss')}` for formatted output |
+| `${date}` | A Velocity DateTool object. Use `${date.get('yyyy-MM-dd HH:mm:ss')}` for formatted output |
 | `${systemTime}` | The time the error occurred, as a Unix epoch value in milliseconds |
 | `${error}` | The full error output including error type, source line, message, and stack trace |
 | `${errorMessage}` | The exception message string, or "No exception message." if no exception is present |
@@ -94,7 +94,7 @@ These variables can be used in the Subject and Template fields:
 | `${connectorType}` | The connector protocol name (e.g. "TCP Sender", "HTTP Listener"), if available |
 | `${messageId}` | The message ID associated with the error (only present when a message is involved) |
 
-Global Map and Configuration Map entries are also available by name — for example, `${myGlobalVar}` will resolve if a matching entry exists.
+Global Map and Configuration Map entries are also available by name. For example, `${myGlobalVar}` will resolve if a matching entry exists.
 
 ### Example Template
 
@@ -147,7 +147,7 @@ You can test the configuration with the **Send Test Email** button.
 
 While editing an alert, two additional tasks are available:
 
-- **Save Alert** — Commits your changes. If the alert is enabled, it immediately begins watching for matching errors.
-- **Export Alert** — Saves the current alert to an XML file.
+- **Save Alert**. Commits your changes. If the alert is enabled, it immediately begins watching for matching errors.
+- **Export Alert**. Saves the current alert to an XML file.
 
 [Back to Home](Home)

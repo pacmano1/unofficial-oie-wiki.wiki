@@ -58,37 +58,37 @@ The Debugger opens as a separate Rhino JavaScript Debugger window with two main 
 The context panel has a **Context** dropdown to select the current stack frame, and two sets of tabs:
 
 **Variable tabs:**
-- **this** — displays properties of the current `this` object in a tree table
-- **Locals** — displays local variables in the current scope
+- **this**. Displays properties of the current `this` object in a tree table
+- **Locals**. Displays local variables in the current scope
 
 **Evaluation tabs:**
-- **Watch** — shows watched expressions and their values
-- **Evaluate** — a text area where you can type and execute JavaScript expressions during a breakpoint
+- **Watch**. Shows watched expressions and their values
+- **Evaluate**. A text area where you can type and execute JavaScript expressions during a breakpoint
 
 ---
 
 ## Debugger Menus
 
 ### File Menu
-- **Open** — open a JavaScript source file
-- **Run** — load and run a JavaScript file
-- **Exit** — close the debugger
+- **Open**. Open a JavaScript source file
+- **Run**. Load and run a JavaScript file
+- **Exit**. Close the debugger
 
 ### Edit Menu
-- **Cut**, **Copy**, **Paste** — standard clipboard operations
-- **Go to function** — jump to a function definition
-- **Go to line** — jump to a specific line number (Ctrl+L)
+- **Cut**, **Copy**, **Paste**. Standard clipboard operations
+- **Go to function**. Jump to a function definition
+- **Go to line**. Jump to a specific line number (Ctrl+L)
 
 ### Debug Menu
-- **Break**, **Go**, **Step Into**, **Step Over**, **Step Out** — execution control
-- **Break on Exceptions** — pause when an exception is thrown
-- **Break on Function Enter** — pause at each function entry
-- **Break on Function Return** — pause at each function return
+- **Break**, **Go**, **Step Into**, **Step Over**, **Step Out**. Execution control
+- **Break on Exceptions**. Pause when an exception is thrown
+- **Break on Function Enter**. Pause at each function entry
+- **Break on Function Return**. Pause at each function return
 
 ### Window Menu
-- **Cascade** — cascade open source windows
-- **Tile** — tile open source windows
-- **Console** — show the console window
+- **Cascade**. Cascade open source windows
+- **Tile**. Tile open source windows
+- **Console**. Show the console window
 - Lists open source file windows for quick navigation
 
 ---

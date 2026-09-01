@@ -12,8 +12,8 @@ The Administrator is a Java-based desktop application for managing and configuri
 
 The Administrator requires a launcher application to start. The following launchers are available:
 
-- [Ballista](https://github.com/OpenIntegrationEngine/ballista) — open-source launcher from the OIE project
-- NextGen™ Launcher — the launcher included with NextGen™ Connect / Mirth Connect™
+- [Ballista](https://github.com/OpenIntegrationEngine/ballista). Open-source launcher from the OIE project
+- NextGen™ Launcher. The launcher included with NextGen™ Connect / Mirth Connect™
 - Bridgelink
 
 ### Direct Connection
@@ -52,13 +52,13 @@ The Administrator window is divided into several key regions:
 
 Many screens in the Administrator display data in configurable tables. The following interactions are available across most table views:
 
-- **Rearrange columns** — Drag a column header to a new position. Adjacent columns shift automatically.
-- **Show or hide columns** — Right-click the header row and toggle column visibility, or use the table control icon in the top-right corner of the table.
-- **Sort data** — Click a column header to sort ascending; click again for descending. Not all tables support sorting.
-- **Expand or collapse rows** — Click the plus/minus icon next to a row, or right-click the header and choose Expand All / Collapse All.
-- **Select multiple rows** — Hold Shift and click for a contiguous range. Hold Ctrl (or Cmd on macOS) and click for individual non-contiguous rows.
-- **Search within the table** — Press Ctrl+F (or Cmd+F) to open a find dialog that locates and highlights matching rows.
-- **Delete a row** — Select the row and press the Delete key (where the table supports deletion).
+- **Rearrange columns**. Drag a column header to a new position. Adjacent columns shift automatically.
+- **Show or hide columns**. Right-click the header row and toggle column visibility, or use the table control icon in the top-right corner of the table.
+- **Sort data**. Click a column header to sort ascending; click again for descending. Not all tables support sorting.
+- **Expand or collapse rows**. Click the plus/minus icon next to a row, or right-click the header and choose Expand All / Collapse All.
+- **Select multiple rows**. Hold Shift and click for a contiguous range. Hold Ctrl (or Cmd on macOS) and click for individual non-contiguous rows.
+- **Search within the table**. Press Ctrl+F (or Cmd+F) to open a find dialog that locates and highlights matching rows.
+- **Delete a row**. Select the row and press the Delete key (where the table supports deletion).
 
 ---
 
@@ -76,7 +76,7 @@ The main management screen for every channel configured on the server. You can c
 
 ### Users
 
-Displays all user accounts that can access the server — whether through the Administrator, the CLI, or the REST API. You can add, edit, and remove users from this view.
+Displays all user accounts that can access the server, whether through the Administrator, the CLI, or the REST API. You can add, edit, and remove users from this view.
 
 See [User Management](User-Management) for full details.
 
@@ -102,7 +102,7 @@ See [Alerts and Notifications](Alerts-and-Notifications) for full details.
 
 ### Events
 
-A searchable log of user actions and system events — logins, channel deployments, configuration changes, server startup/shutdown, data pruner activity, and more. Events can be filtered by date, severity level, user, outcome, and other criteria, and exported to CSV.
+A searchable log of user actions and system events: logins, channel deployments, configuration changes, server startup/shutdown, data pruner activity, and more. Events can be filtered by date, severity level, user, outcome, and other criteria, and exported to CSV.
 
 ### Extensions
 
@@ -125,8 +125,8 @@ Opening a channel for editing brings up a multi-tabbed workspace:
 
 Within the Source and Destinations tabs, you can open dedicated editors for building filters and transformers:
 
-- **Filter Editor** — Define rules (Rule Builder, JavaScript, External Script) connected by AND/OR operators. Messages matching the criteria are accepted; others are rejected.
-- **Transformer Editor** — Build a sequence of steps (Mapper, Message Builder, JavaScript, External Script, XSLT, Iterator, Destination Set Filter) to reshape message content. The inbound and outbound message trees let you drag fields to auto-generate mapping steps.
+- **Filter Editor**. Define rules (Rule Builder, JavaScript, External Script) connected by AND/OR operators. Messages matching the criteria are accepted; others are rejected.
+- **Transformer Editor**. Build a sequence of steps (Mapper, Message Builder, JavaScript, External Script, XSLT, Iterator, Destination Set Filter) to reshape message content. The inbound and outbound message trees let you drag fields to auto-generate mapping steps.
 
 See [Filters and Transformers](Filters-and-Transformers) for full details.
 

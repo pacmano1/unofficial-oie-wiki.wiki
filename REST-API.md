@@ -1,6 +1,6 @@
 # REST API
 
-OIE exposes a comprehensive REST API that powers both the Administrator GUI and the CLI. You can use it directly for custom integrations, automation, and monitoring.
+OIE exposes a REST API that powers both the Administrator GUI and the CLI. You can use it directly for custom integrations, automation, and monitoring.
 
 ---
 

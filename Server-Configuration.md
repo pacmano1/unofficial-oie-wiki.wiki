@@ -78,7 +78,7 @@ keystore.keypass = 81uWxplDtB
 keystore.type = JCEKS
 ```
 
-> **Security Note:** On first startup, if the keystore passwords still equal the default value (`81uWxplDtB`), OIE will automatically replace them with randomly generated passwords. The keystore file stores the server certificate (for the web server and API) and the secret key used to encrypt message data, exports, and other sensitive content. **Back up this file** — if it is lost, any data encrypted with it cannot be recovered.
+> **Security Note:** On first startup, if the keystore passwords still equal the default value (`81uWxplDtB`), OIE will automatically replace them with randomly generated passwords. The keystore file stores the server certificate (for the web server and API) and the secret key used to encrypt message data, exports, and other sensitive content. **Back up this file**. If it is lost, any data encrypted with it cannot be recovered.
 
 ---
 
@@ -176,7 +176,7 @@ donkey.statsupdateinterval = 1000
 ## API Security
 
 ```properties
-# Allow API access over the HTTP port (default: false — HTTPS only)
+# Allow API access over the HTTP port (default: false, HTTPS only)
 server.api.allowhttp = false
 
 # Require X-Requested-With header on API requests (CSRF protection)

@@ -1,12 +1,12 @@
 # Message Processing
 
-This page covers how data moves through an OIE channel — from initial receipt through transformation and delivery.
+This page covers how data moves through an OIE channel, from initial receipt through transformation and delivery.
 
 ---
 
 ## About Message Data
 
-A **message** in OIE represents one complete unit of data traveling through a channel's source and destinations. Each message is broken down into individual **connector messages** — one per connector it passes through. So a channel with a source and two destinations generates three connector messages for every inbound message.
+A **message** in OIE represents one complete unit of data traveling through a channel's source and destinations. Each message is broken down into individual **connector messages**, one per connector it passes through. So a channel with a source and two destinations generates three connector messages for every inbound message.
 
 It is important to note that a single inbound payload does not necessarily equal a single message. If the source connector's batch processor is enabled, one incoming file or data stream can be split into many discrete messages. For instance, a file with 100 HL7 v2.x messages could produce either 1 or 100 messages depending on the batch configuration.
 
@@ -16,11 +16,11 @@ It is important to note that a single inbound payload does not necessarily equal
 
 Metadata captures key information about each message without including the actual content:
 
-- **Message ID** — A unique integer assigned per channel. Used for organizing entries in the Message Browser and linking related connector messages.
-- **Connector Metadata ID** — A numeric identifier for each connector. The source is always 0, and destinations are numbered starting from 1.
-- **Status** — Tracks where each connector message stands in the processing pipeline (see [Message Statuses](#message-statuses) below).
-- **Timestamps** — Each connector message records a **received date** (when data was committed to the database). Destinations also track a **send date** and **response date**, which can help diagnose performance and latency.
-- **Custom Metadata Columns** — User-defined database columns that extract and store selected values from the message, making them visible and searchable in the Message Browser.
+- **Message ID**. A unique integer assigned per channel. Used for organizing entries in the Message Browser and linking related connector messages.
+- **Connector Metadata ID**. A numeric identifier for each connector. The source is always 0, and destinations are numbered starting from 1.
+- **Status**. Tracks where each connector message stands in the processing pipeline (see [Message Statuses](#message-statuses) below).
+- **Timestamps**. Each connector message records a **received date** (when data was committed to the database). Destinations also track a **send date** and **response date**, which can help diagnose performance and latency.
+- **Custom Metadata Columns**. User-defined database columns that extract and store selected values from the message, making them visible and searchable in the Message Browser.
 
 ---
 
@@ -34,7 +34,7 @@ As data travels through a channel, multiple snapshots of it are captured at diff
 |---|---|
 | **Raw** | The inbound message after attachment extraction but before any preprocessor modification |
 | **Processed Raw** | The message after the preprocessor script has had a chance to modify it |
-| **Transformed** | The internal (typically XML) representation after serialization — only present when a filter or transformer is configured |
+| **Transformed** | The internal (typically XML) representation after serialization. Only present when a filter or transformer is configured |
 | **Encoded** | The final outbound form after deserialization from the internal representation |
 | **Response** | Whatever gets sent back to the originating system once all processing is complete |
 
@@ -43,14 +43,14 @@ As data travels through a channel, multiple snapshots of it are captured at diff
 | Content Type | Description |
 |---|---|
 | **Raw** | The starting data for the destination, which is always a copy of the source's encoded output |
-| **Transformed** | The internal representation after the destination's own serialization — only present when a filter or transformer is configured |
+| **Transformed** | The internal representation after the destination's own serialization. Only present when a filter or transformer is configured |
 | **Encoded** | The final outbound form after the destination's transformer and deserialization |
 | **Sent** | A snapshot of the destination connector properties (dispatch parameters and envelope) captured before the send attempt |
 | **Response** | The reply received back from the external system |
-| **Response Transformed** | The internal representation of the response — only present when a response transformer is configured |
+| **Response Transformed** | The internal representation of the response. Only present when a response transformer is configured |
 | **Processed Response** | The response in its final form after response transformation and deserialization |
 
-> **Note:** Each destination receives a copy of the source's encoded data as its raw input. Destinations do **not** receive data from each other in a daisy-chain fashion — even with three destinations, every one of them gets the same source encoded output as their starting point.
+> **Note:** Each destination receives a copy of the source's encoded data as its raw input. Destinations do **not** receive data from each other in a daisy-chain fashion. Even with three destinations, every one of them gets the same source encoded output as their starting point.
 
 ### Other Stored Content
 
@@ -184,7 +184,7 @@ These steps run independently for every destination connector the message reache
 
 ## Final Processing Steps
 
-Processing reaches this point once every destination chain has completed — or immediately if the message was filtered or errored at the source level.
+Processing reaches this point once every destination chain has completed, or immediately if the message was filtered or errored at the source level.
 
 1. The post processor script runs and may return a response value.
 2. The source connector selects a response to send back to the originating system. This could be an auto-generated reply, the response from a specific destination, whatever the post processor script returned, or a custom value from the response map.
@@ -196,7 +196,7 @@ Processing reaches this point once every destination chain has completed — or 
 
 Attachments allow you to separate large or binary content from the message body early in the pipeline. They are tied to the overall message rather than to individual connector messages, and the extraction occurs before even the preprocessor script runs.
 
-When a destination dispatches data, any stored attachments are automatically spliced back in. Because attachment content is only stored once — rather than being duplicated across each connector's raw, transformed, and encoded snapshots — this approach can significantly reduce memory consumption.
+When a destination dispatches data, any stored attachments are automatically spliced back in. Because attachment content is only stored once, rather than being duplicated across each connector's raw, transformed, and encoded snapshots. This approach can significantly reduce memory consumption.
 
 ---
 
@@ -236,13 +236,13 @@ Additional queue settings on the same panel:
 
 ## Batch Processing
 
-The batch processor lets a source connector break a single inbound payload into many individual messages. When paired with a streaming-capable connector (such as the File Reader or TCP Listener in MLLP mode), this enables processing of very large files — even gigabytes — without loading the entire payload into memory at once.
+The batch processor lets a source connector break a single inbound payload into many individual messages. When paired with a streaming-capable connector (such as the File Reader or TCP Listener in MLLP mode), this enables processing of very large files (even gigabytes) without loading the entire payload into memory at once.
 
 To turn on batch processing, set **Process Batch** to **Yes** in the source connector's settings. The specific splitting behavior is controlled by the **Batch Properties** within the source inbound data type configuration.
 
 While batch messages are moving through a channel, three additional source map variables become available:
-- **batchId** — Identifies the overall batch; all messages from the same inbound payload share this value
-- **batchSequenceId** — A counter starting at 1 that increments with each message in the batch
-- **batchComplete** — A boolean flag that is true only for the final message in the batch
+- **batchId**. Identifies the overall batch; all messages from the same inbound payload share this value
+- **batchSequenceId**. A counter starting at 1 that increments with each message in the batch
+- **batchComplete**. A boolean flag that is true only for the final message in the batch
 
 [Back to Home](Home)

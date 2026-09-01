@@ -101,7 +101,7 @@ Check the server logs (`logs/mirth.log`) for:
 
 Navigate to **Settings > Database Tasks** in the Administrator. Some upgrades create cleanup or optimization tasks for the underlying database. If no tasks appear, the database is up to date.
 
-- These tasks are **not** run automatically — you must select a task row and click **Run Task** in the task panel on the left
+- These tasks are **not** run automatically. You must select a task row and click **Run Task** in the task panel on the left
 - Some tasks require affected channels to be **stopped** before they can execute
 - Tasks may take a long time on large databases; monitor progress via the Status column and server logs
 
@@ -170,7 +170,7 @@ Four changes in 4.6.0 can break a working installation or change behavior silent
 Two operational notes:
 
 - Installers remove the prior release as part of the upgrade, preserving the directories that must survive it, including `appdata`, `conf`, `extensions`, and `logs`.
-- The release remediates 24 known CVEs (1 critical, 10 high, 12 medium, 1 low) through dependency upgrades, among them log4j, the PostgreSQL JDBC driver, jSch, commons-lang3, and commons-text. That makes it a security upgrade, not only a feature one.
+- The release remediates 24 known CVEs (1 critical, 10 high, 12 medium, 1 low) through dependency upgrades, among them log4j, the PostgreSQL JDBC driver, jSch, commons-lang3, and commons-text. That makes it a security upgrade as much as a feature one.
 
 The full release notes, including the complete dependency and CVE list, are published with the [v4.6.0 release](https://github.com/OpenIntegrationEngine/engine/releases/tag/v4.6.0).
 

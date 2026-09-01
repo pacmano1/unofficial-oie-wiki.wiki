@@ -10,15 +10,15 @@ The properties available for a given data type depend on two factors: whether it
 
 ### Inbound Properties
 
-- **Serialization Properties** — Configure how raw data is converted into the internal format. Some data types (like DICOM and JSON) handle this automatically and have no serialization settings. The Raw data type skips serialization entirely.
-- **Batch Properties** — Define how to divide a single inbound payload into multiple messages. Only relevant when Process Batch is turned on in the source settings, and not every data type supports batching.
-- **Response Generation Properties** — Control how automatic responses (such as HL7 ACKs) are constructed. These only appear for source connectors when auto-generation is selected in the response settings.
-- **Response Validation Properties** — Define how to evaluate responses returned by external systems. Only visible for destination connectors with response validation turned on.
+- **Serialization Properties**. Configure how raw data is converted into the internal format. Some data types (like DICOM and JSON) handle this automatically and have no serialization settings. The Raw data type skips serialization entirely.
+- **Batch Properties**. Define how to divide a single inbound payload into multiple messages. Only relevant when Process Batch is turned on in the source settings, and not every data type supports batching.
+- **Response Generation Properties**. Control how automatic responses (such as HL7 ACKs) are constructed. These only appear for source connectors when auto-generation is selected in the response settings.
+- **Response Validation Properties**. Define how to evaluate responses returned by external systems. Only visible for destination connectors with response validation turned on.
 
 ### Outbound Properties
 
-- **Deserialization Properties** — Configure how data is converted from the internal format back into the target output format. Some data types (DICOM, EDI/X12, JSON) need no configuration here, and Raw performs no conversion at all.
-- **Template Serialization** — When an outbound template is defined for a transformer, these settings control how that template gets parsed into the internal format.
+- **Deserialization Properties**. Configure how data is converted from the internal format back into the target output format. Some data types (DICOM, EDI/X12, JSON) need no configuration here, and Raw performs no conversion at all.
+- **Template Serialization**. When an outbound template is defined for a transformer, these settings control how that template gets parsed into the internal format.
 
 ---
 
@@ -42,9 +42,9 @@ The properties available for a given data type depend on two factors: whether it
 
 Different data types use different object types internally:
 
-- **HL7 v2.x, HL7 v3.x, XML, EDI/X12, NCPDP, Delimited Text, DICOM** — The `msg` and `tmp` variables are E4X XML objects. You access fields using bracket notation like `msg['MSH']['MSH.9']['MSH.9.1']`.
-- **JSON** — The variables are standard JavaScript objects. Field access uses standard dot or bracket notation.
-- **Raw** — The variables are Java Strings. You work with them using string operations.
+- **HL7 v2.x, HL7 v3.x, XML, EDI/X12, NCPDP, Delimited Text, DICOM**. The `msg` and `tmp` variables are E4X XML objects. You access fields using bracket notation like `msg['MSH']['MSH.9']['MSH.9.1']`.
+- **JSON**. The variables are standard JavaScript objects. Field access uses standard dot or bracket notation.
+- **Raw**. The variables are Java Strings. You work with them using string operations.
 
 ---
 
@@ -201,6 +201,6 @@ Each data type offers different methods for splitting inbound data when Process 
 | **Raw** | JavaScript only |
 | **XML** | Element Name, Level, XPath Query, JavaScript |
 
-Every data type supports a **JavaScript batch script** option. Within the script, you have access to a `reader` variable — a Java BufferedReader connected to the inbound data stream. Your script reads from it and returns a String for each message. Return null or an empty string to signal that no more messages remain.
+Every data type supports a **JavaScript batch script** option. Within the script, you have access to a `reader` variable, a Java BufferedReader connected to the inbound data stream. Your script reads from it and returns a String for each message. Return null or an empty string to signal that no more messages remain.
 
 [Back to Home](Home)

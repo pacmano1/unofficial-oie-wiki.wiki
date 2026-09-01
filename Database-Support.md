@@ -49,7 +49,7 @@ If the database is unavailable when the server starts, OIE can retry the connect
 
 ## Database Drivers for Connectors
 
-The file `conf/dbdrivers.xml` defines the database drivers available in the **Database Reader** and **Database Writer** connectors. These are separate from the server's own database connection — they control which databases your channels can connect to.
+The file `conf/dbdrivers.xml` defines the database drivers available in the **Database Reader** and **Database Writer** connectors. These are separate from the server's own database connection. They control which databases your channels can connect to.
 
 ---
 

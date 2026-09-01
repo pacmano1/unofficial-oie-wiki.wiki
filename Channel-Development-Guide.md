@@ -70,7 +70,7 @@ Extracts data from a field in the message (or an expression) and places it into 
 |---|---|
 | **Variable** | The variable name / key to store the value under |
 | **Add to** | Which map to place the variable in (Channel Map, Connector Map, Response Map, etc.) |
-| **Mapping** | The value to extract — a message field or any JavaScript expression |
+| **Mapping** | The value to extract: a message field or any JavaScript expression |
 | **Default Value** | Fallback value if the Mapping is not found or evaluates to empty |
 | **String Replacement** | Optional regex-based find/replace applied to the value before it is stored |
 
@@ -88,11 +88,11 @@ Maps a value from the message (or an expression) into a specific field in the in
 | Field | Description |
 |---|---|
 | **Message Segment** | The target field in the inbound or outbound message to set (drag from the message tree) |
-| **Mapping** | The value to assign — a message field or any JavaScript expression |
+| **Mapping** | The value to assign: a message field or any JavaScript expression |
 | **Default Value** | Fallback value if the Mapping is not found or evaluates to empty |
 | **String Replacement** | Optional regex-based find/replace applied to the value before it is inserted |
 
-Example — copying a field from the inbound message to the outbound template:
+Example, copying a field from the inbound message to the outbound template:
 - **Message Segment:** `tmp['PV1']['PV1.9']['PV1.9.1']`
 - **Mapping:** `msg['OBR']['OBR.16']['OBR.16.1'].toString()`
 
@@ -130,13 +130,13 @@ Loops over repeating segments or array elements, executing child steps for each 
 
 | Field | Description |
 |---|---|
-| **Iterate On** | The element to iterate over — a list of E4X XML nodes or a Java/JavaScript array (e.g. `msg['PID']`) |
+| **Iterate On** | The element to iterate over: a list of E4X XML nodes or a Java/JavaScript array (e.g. `msg['PID']`) |
 | **Index Variable** | The loop variable name (default `i`) used to index into the element |
 | **Drag-and-Drop Substitutions** | Prefixes that will have the index variable injected when dragging fields into child steps |
 
 When you drag a field from the message tree into a child step, the index variable is automatically inserted. For example, if **Iterate On** is `msg['PID']` and the index variable is `i`, then dragging `msg['PID']['PID.3']['PID.3.1'].toString()` into a child step produces `msg['PID'][i]['PID.3']['PID.3.1'].toString()`.
 
-You can create iterators automatically by dragging a repeating node from the inbound message tree onto a node in the outbound tree — OIE will prompt you to set up an iterator with the correct substitutions.
+You can create iterators automatically by dragging a repeating node from the inbound message tree onto a node in the outbound tree. OIE will prompt you to set up an iterator with the correct substitutions.
 
 ---
 
@@ -160,7 +160,7 @@ The filter decides whether a message should proceed to the next step or not. It 
 
 | Field | Description |
 |---|---|
-| **Behavior** | Always set to **Accept** — if the expression evaluates to true, the message is accepted |
+| **Behavior** | Always set to **Accept**. If the expression evaluates to true, the message is accepted |
 | **Field** | The message field or expression to test (drag from the message tree) |
 | **Condition** | **Exists**, **Not Exist**, **Equals**, **Not Equal**, **Contains**, or **Not Contain** |
 | **Values** | One or more values to test the field against |
@@ -225,12 +225,12 @@ logger.info('Channel undeploying');
 
 The source connector's **Response** dropdown controls what is sent back to the originating system. Options include:
 
-- **None** — No response is returned
-- **Auto-generate (Before processing)** — OIE auto-generates a response from the inbound data type immediately, with a SENT status
-- **Auto-generate (After source transformer)** — OIE auto-generates a response from the inbound data type after the source filter/transformer runs
-- **Auto-generate (Destinations completed)** — OIE auto-generates a response from the inbound data type after all destinations complete, reflecting overall processing status
-- **Postprocessor** — Returns a custom response set in the postprocessor via the response map
-- **A specific destination** — Returns the response payload received from that destination (e.g. an ACK from a downstream system)
+- **None**. No response is returned
+- **Auto-generate (Before processing)**. OIE auto-generates a response from the inbound data type immediately, with a SENT status
+- **Auto-generate (After source transformer)**. OIE auto-generates a response from the inbound data type after the source filter/transformer runs
+- **Auto-generate (Destinations completed)**. OIE auto-generates a response from the inbound data type after all destinations complete, reflecting overall processing status
+- **Postprocessor**. Returns a custom response set in the postprocessor via the response map
+- **A specific destination**. Returns the response payload received from that destination (e.g. an ACK from a downstream system)
 
 ---
 

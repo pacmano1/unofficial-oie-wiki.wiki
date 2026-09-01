@@ -1,12 +1,12 @@
 # Channels and Connectors
 
-Channels are the primary building blocks in OIE. A channel represents a complete integration workflow — it defines where data comes from, how it gets transformed, and where it ultimately goes.
+Channels are the primary building blocks in OIE. A channel represents a complete integration workflow. It defines where data comes from, how it gets transformed, and where it ultimately goes.
 
 ---
 
 ## About Channels and Connectors
 
-At its core, a channel is made up of **connectors**. There are two kinds: a **source connector** brings data into OIE, while a **destination connector** pushes data out to an external system. Every channel has one source connector and one or more destinations. This means a single channel can take data from one place and deliver it to several different targets — for instance, receiving an HL7 message over TCP and simultaneously writing it to a file and inserting selected fields into a database.
+A channel is made up of **connectors**. There are two kinds: a **source connector** brings data into OIE, while a **destination connector** pushes data out to an external system. Every channel has one source connector and one or more destinations. This means a single channel can take data from one place and deliver it to several different targets. For instance, receiving an HL7 message over TCP and simultaneously writing it to a file and inserting selected fields into a database.
 
 ```
 ┌──────────────────────────────────────────────────────────┐
@@ -28,14 +28,14 @@ At its core, a channel is made up of **connectors**. There are two kinds: a **so
 These are configured on the Summary tab of the channel editor and cover the overall behavior of the channel:
 
 - **Unique ID, name, and description**
-- **Code Template Libraries** — Controls which reusable JavaScript functions are accessible within the channel
-- **Library Resources** — Specifies which custom Java classes can be referenced by the channel's connectors or scripts
-- **Deploy/Start Dependencies** — Lets you define ordering relationships between channels so certain channels come online before others
-- **Attachment Handler** — Provides a way to extract pieces of incoming messages and store them separately. As a message moves through the channel, multiple copies of its content are held in memory at the same time (raw, transformed, and encoded versions). Attachment data is stored only once rather than being duplicated in each copy, which can significantly reduce memory usage
-- **Message Storage Settings** — Governs what message data gets persisted, whether encryption is applied, and whether connectors can use persistent queuing
-- **Message Pruning Settings** — Defines retention periods for message data and offers the option to archive messages to disk before they are removed
-- **Custom Metadata Columns** — Lets you pull specific values out of messages and store them as searchable columns in the Message Browser
-- **Channel Tags** — Labels for organizing channels into logical groups
+- **Code Template Libraries**. Controls which reusable JavaScript functions are accessible within the channel
+- **Library Resources**. Specifies which custom Java classes can be referenced by the channel's connectors or scripts
+- **Deploy/Start Dependencies**. Lets you define ordering relationships between channels so certain channels come online before others
+- **Attachment Handler**. Provides a way to extract pieces of incoming messages and store them separately. As a message moves through the channel, multiple copies of its content are held in memory at the same time (raw, transformed, and encoded versions). Attachment data is stored only once rather than being duplicated in each copy, which can significantly reduce memory usage
+- **Message Storage Settings**. Governs what message data gets persisted, whether encryption is applied, and whether connectors can use persistent queuing
+- **Message Pruning Settings**. Defines retention periods for message data and offers the option to archive messages to disk before they are removed
+- **Custom Metadata Columns**. Lets you pull specific values out of messages and store them as searchable columns in the Message Browser
+- **Channel Tags**. Labels for organizing channels into logical groups
 
 ---
 
@@ -43,10 +43,10 @@ These are configured on the Summary tab of the channel editor and cover the over
 
 Each channel has exactly one source connector responsible for bringing data into OIE. Beyond the standard filter and transformer components, source connectors offer several additional features:
 
-- **Source Queue** — When turned on, the channel operates in store-and-forward mode: it accepts the incoming data and immediately sends back an acknowledgement without waiting for the full processing pipeline to finish.
-- **Batch Processor** — When activated, a single inbound payload gets broken apart into individual messages, each of which travels through the channel independently.
-- **Response Selector** — Configures what gets sent back to the system that delivered the message. Options include auto-generating a response based on the source data type, forwarding the reply from a particular destination, or providing an entirely custom response.
-- **Max Processing Threads** — Defaults to 1, meaning messages go through the channel one at a time. Raising this value increases throughput but sacrifices guaranteed message ordering. This setting does not affect asynchronous processes such as destination queuing.
+- **Source Queue**. When turned on, the channel operates in store-and-forward mode: it accepts the incoming data and immediately sends back an acknowledgement without waiting for the full processing pipeline to finish.
+- **Batch Processor**. When activated, a single inbound payload gets broken apart into individual messages, each of which travels through the channel independently.
+- **Response Selector**. Configures what gets sent back to the system that delivered the message. Options include auto-generating a response based on the source data type, forwarding the reply from a particular destination, or providing an entirely custom response.
+- **Max Processing Threads**. Defaults to 1, meaning messages go through the channel one at a time. Raising this value increases throughput but sacrifices guaranteed message ordering. This setting does not affect asynchronous processes such as destination queuing.
 
 ---
 
@@ -54,9 +54,9 @@ Each channel has exactly one source connector responsible for bringing data into
 
 A channel needs at least one destination connector to deliver data outward. Destinations also have some features beyond the standard filter and transformer:
 
-- **Enabled** — A toggle that controls whether the destination participates in processing. At least one destination must remain enabled at all times.
-- **Wait for previous destination** — Determines which **chain** the destination belongs to (see [Destination Chains](#destination-chains) below).
-- **Response Transformer** — A secondary transformer that operates on the reply received from the external system rather than the outbound message itself. It has its own pair of data types (response inbound and response outbound). A destination response includes not only the response data but also the **status** (e.g. SENT, ERROR), **status message**, and **error message**. The response transformer can modify all of these — for example, overriding an ERROR status to SENT based on custom logic, or forcing a message into the queue. Note that response transformers only execute when there is an actual response payload to transform (e.g. they will not run if a connection to the remote server fails entirely). The exception is when the response inbound data type is set to Raw, in which case the response transformer always executes regardless of whether a response payload exists.
+- **Enabled**. A toggle that controls whether the destination participates in processing. At least one destination must remain enabled at all times.
+- **Wait for previous destination**. Determines which **chain** the destination belongs to (see [Destination Chains](#destination-chains) below).
+- **Response Transformer**. A secondary transformer that operates on the reply received from the external system rather than the outbound message itself. It has its own pair of data types (response inbound and response outbound). A destination response includes the response data, the **status** (e.g. SENT, ERROR), a **status message**, and an **error message**. The response transformer can modify all of these. For example, overriding an ERROR status to SENT based on custom logic, or forcing a message into the queue. Note that response transformers only execute when there is an actual response payload to transform (e.g. they will not run if a connection to the remote server fails entirely). The exception is when the response inbound data type is set to Raw, in which case the response transformer always executes regardless of whether a response payload exists.
 
 ---
 
@@ -75,7 +75,7 @@ Each channel has four configurable scripts that run at specific points in the li
 
 ## Connector Components
 
-Every connector — whether source or destination — shares a common set of building blocks:
+Every connector, whether source or destination, shares a common set of building blocks:
 
 ### General Connector Properties
 
