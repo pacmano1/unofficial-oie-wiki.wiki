@@ -12,7 +12,7 @@ For the feature-level view of TLS, authentication, and audit settings, see [Secu
 
 OIE is a fork of Mirth Connect™, and BridgeLink is another descendant of the same codebase. All three share the architecture described here: channel-scoped scripting executed in the server JVM, an extension model that loads customer and third-party code, and an administration API that is by definition privileged.
 
-An organization evaluating any engine in this lineage, or a vendor shipping a product built on one, inherits the same properties and owes the same assessment. Conclusions drawn about one generally transfer to the others, and so do the obligations. Nothing on this page is unique to OIE except where it names an OIE version or plugin.
+An organization evaluating any engine in this lineage, or a vendor shipping a product built on one, inherits the same properties and owes the same assessment. Conclusions drawn about one generally transfer to the others, and so do the obligations. Nothing on this page is unique to OIE except where it names an OIE version.
 
 *Mirth Connect and NextGen are trademarks of NextGen Healthcare. BridgeLink is a trademark of its respective owner. This wiki is unofficial and not affiliated with, endorsed by, or sponsored by any of them.*
 
@@ -22,9 +22,11 @@ An organization evaluating any engine in this lineage, or a vendor shipping a pr
 
 Channels contain JavaScript transformers, filters, and scripts that run in the server JVM with the privileges of the service account. Code templates and custom extensions do the same. This is the core product capability, not an oversight, and it is why organizations choose this class of tool in the first place.
 
-Two things follow from that, and both matter more than any dependency inventory.
+Three things follow from that, and all of them matter more than any dependency inventory.
 
 A user with channel deploy permission has code execution on the host. Deploy permission should be treated as equivalent to shell access on that server and granted with the same care. The engine cannot make that decision for the deployer, which makes it the most important access control decision in a deployment.
+
+**Authorization controls do not contain a channel author.** This follows from the first point and is worth stating on its own, because it is the part people most often get wrong. A user who can write and deploy a channel can execute arbitrary code as the service account. From there they can read the keystore and the properties file, reach the database with the engine's own credentials, modify whatever tables an authorization scheme stores its roles in, and call out to anything the host can reach. Role separation is therefore useful for accountability, for limiting accidental damage, and for keeping honest people inside their lane, but it is not a security boundary against someone who can author channels. Anyone granted that capability is effectively an administrator of the server, whatever the roles say.
 
 The attack surface is whatever the implementer built: which connectors are enabled, which ports are bound, what the transformers do, what endpoints and credentials the channels reference, whether the message store is pruned, and whether the deployment is reachable beyond its intended segment. Two installations of the same version can have completely different exposure.
 
@@ -37,7 +39,7 @@ Four properties of a stock installation are reported as findings on a recurring 
 | Property | Status | What actually controls it |
 |---|---|---|
 | The Rhino script engine runs without a `ClassShutter` or sandbox | By design | Channel authors have full JVM access; that is the product. The control is restricting who can author and deploy channels, not sandboxing a language customers deliberately use to call Java |
-| The default authorization controller permits every operation for any authenticated user | By design in the core | The open source RBAC plugin replaces it. Any deployment with more than one administrator should run it |
+| The default authorization controller permits every operation for any authenticated user | By design in the core | An authorization controller can be substituted. Note the limit below: no authorization scheme constrains a user who can author channels |
 | The default password policy permits weak passwords | Unset default | Every `password.*` requirement ships at `0`, meaning unenforced. Set them at install |
 | Keystore passwords are stored in the configuration file | Hardening item | Tighten file permissions on the keystore and properties file. It requires local read access, and an attacker with that already has a larger problem |
 
@@ -49,7 +51,7 @@ These are accurate observations about a product nobody has configured yet. Each 
 
 A vulnerability scan of an unconfigured engine exercises an admin API and a login form. It then reports the design properties above as defects, plus whatever its dependency database says about the JARs in the release. Neither result transfers to a real deployment, and both go stale with the next version.
 
-The scanner assesses an artifact, while the risk lives in a configuration the scanner never sees. A deployment with the admin port on a public IP and a single administrator account is badly exposed however current its libraries are. A deployment behind a load balancer, with RBAC configured, deploy permission restricted, and pruning aligned to retention, is in reasonable shape even a few patch versions back.
+The scanner assesses an artifact, while the risk lives in a configuration the scanner never sees. A deployment with the admin port on a public IP and a single administrator account is badly exposed however current its libraries are. A deployment behind a load balancer, with channel authoring restricted to trusted staff and pruning aligned to retention, is in reasonable shape even a few patch versions back.
 
 The assessment that produces actionable findings is one scoped to a *specific* deployment: its network placement, its channel set, its authentication configuration, its host and JVM hardening, and the code its own team wrote into the transformers. Organizations that require penetration test evidence for compliance should scope it that way, and vendors shipping a product built on this engine should expect to perform and stand behind that assessment themselves rather than pointing upstream.
 
@@ -82,7 +84,7 @@ In AWS that looks like:
 - **AWS WAF associated with the ALB.** Rate-based rules, an IP set allowlist for known partner ranges, and managed rule groups. This is inspection you do not get by exposing the engine directly.
 - **API Gateway in front of the ALB** where request throttling, OAuth2 or SMART on FHIR token validation, and per-consumer usage plans should be enforced before traffic reaches a channel.
 - **MLLP and raw TCP behind an NLB.** ALB is HTTP-only, so HL7 v2 over MLLP terminates on an NLB with a TLS listener. An NLB gives no L7 inspection, so source restriction moves to the security group allowlist and mTLS. Set the connection idle timeout and TCP keepalive deliberately, or long-lived MLLP sessions will be silently reaped.
-- **mTLS at the edge or passthrough.** Either ALB mutual TLS with a trust store of partner CAs, or TLS passthrough on an NLB so the TLS Manager plugin performs client certificate validation and per-connector cipher and version control is retained.
+- **mTLS at the edge or passthrough.** Either ALB mutual TLS with a trust store of partner CAs, or TLS passthrough on an NLB so the engine performs client certificate validation and per-connector cipher and version control is retained.
 - **SFTP through AWS Transfer Family into S3**, with the engine polling S3, rather than binding an SFTP listener to a public address.
 - **Private connectivity where the partner supports it.** Site-to-site VPN, Direct Connect, or PrivateLink. If the counterparty is also in AWS, PrivateLink removes the public path entirely and is the strongest option available.
 - **Deterministic egress.** A NAT gateway with a static Elastic IP so partners can allowlist the deployment, with outbound restricted to known destinations.
@@ -112,7 +114,7 @@ None of it changes the deployment questions above.
 | OS and JVM patching, host hardening | Deployer |
 | Database placement, encryption at rest, credential management | Deployer |
 | TLS certificates, cipher policy, mTLS peer configuration | Deployer |
-| Authentication, password policy, RBAC configuration, admin account lifecycle | Deployer |
+| Authentication, password policy, authorization, admin account lifecycle | Deployer |
 | Secrets in channel configuration and the configuration map | Deployer |
 | Message store retention and pruning relative to record retention obligations | Deployer |
 | Log forwarding to SIEM, alerting, monitoring | Deployer |
@@ -129,9 +131,9 @@ On a managed or vendor-supported deployment, several of the deployer rows shift 
 
 1. Run 4.6.0 or later on a patched Java 17 or newer.
 2. **No public IP on the engine.** External traffic terminates at an ALB, NLB, API Gateway, or equivalent, with WAF and source allowlisting where the protocol supports it. The admin port stays on an internal listener, reached over VPN or SSM.
-3. Install and configure the **RBAC plugin**. Separate admin, developer, and read-only roles. Treat deploy permission as privileged.
+3. Restrict channel authoring and deployment to people trusted with shell access on the host, because that is what it amounts to. Role separation is worth configuring for accountability and for limiting accidental damage, but do not count it as a boundary against someone who can write a channel.
 4. Enforce a real password policy, or front authentication with a directory service. Every `password.*` setting defaults to `0` and enforces nothing.
-5. Install the **TLS Manager plugin**. TLS 1.2 minimum, mTLS for peers that support it, restricted cipher list.
+5. TLS 1.2 minimum, mTLS for peers that support it, restricted cipher list.
 6. Run under a dedicated service account with least privilege. Tighten file permissions on the keystore, properties files, and the appdata directory.
 7. Use a dedicated database instance, encrypted at rest, with credentials not shared with other applications.
 8. Set message storage to the minimum content level each channel actually needs, with a pruning schedule aligned to the retention policy. Do not store full raw content indefinitely on channels that do not need it.
@@ -139,6 +141,6 @@ On a managed or vendor-supported deployment, several of the deployer rows shift 
 10. Keep channel configuration in version control and review changes like code.
 11. Scope penetration testing to the deployed configuration, not to a stock install.
 
-See [Plugins and Extensions](Plugins-and-Extensions) for the RBAC, TLS Manager, and Sentinel plugins referenced above, and [Data Pruning and Maintenance](Data-Pruning-and-Maintenance) for retention settings.
+See [Data Pruning and Maintenance](Data-Pruning-and-Maintenance) for retention settings and [Security and Compliance](Security-and-Compliance) for the TLS and audit configuration available in the engine.
 
 [Back to Home](Home)
