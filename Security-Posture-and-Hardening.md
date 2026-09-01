@@ -98,7 +98,11 @@ The equivalent pattern applies elsewhere: Azure Application Gateway or Front Doo
 
 Keeping third-party libraries current is necessary but does not by itself say much about a deployment's posture. What the project does is set out below so the question can be answered and closed.
 
-Renovate manages dependency updates on the engine repository, on a monthly schedule with a 14-day minimum release age, automerge disabled, and major updates gated behind explicit approval. The build resolves from Maven Central with checksum verification (`gradle/verification-metadata.xml`), so every third-party artifact in a release traces to a published, verifiable coordinate. 4.6.0 remediated 24 known CVEs and removed the unmaintained Xerces and xml-apis stack; CVE remediation is published per release rather than tracked privately.
+Renovate manages dependency updates on the engine repository, on a monthly schedule with a 14-day minimum release age, automerge disabled, and major updates gated behind dependency-dashboard approval. OSV vulnerability alerts are enabled, so a disclosed vulnerability raises a pull request outside the monthly cadence.
+
+The build resolves from Maven Central, and Gradle enforces a SHA-256 checksum for every resolved artifact against `gradle/verification-metadata.xml`, which is committed to the repository. Two limits are worth stating rather than leaving for a reviewer to find. Signature verification is off (`verify-signatures` is `false`), so this checks integrity rather than publisher provenance. And the checksums were generated from the artifacts Gradle first resolved rather than validated against a publisher signature, which makes it trust on first use. It is a real control against an artifact changing underneath the build, and it is not proof of who published it. The same manifest is maintained by Renovate alongside the updates themselves.
+
+4.6.0 remediated 24 known CVEs and removed the unmaintained Xerces and xml-apis stack. CVE remediation is published per release rather than tracked privately.
 
 The entire codebase is open source under MPL 2.0, so full source review is available at no cost and without an NDA. For most healthcare security teams that is stronger evidence than a redacted summary from a closed-source vendor.
 
