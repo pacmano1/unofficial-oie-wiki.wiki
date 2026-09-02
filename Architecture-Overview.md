@@ -172,7 +172,7 @@ Four special scripts are associated with each channel:
 
 ## Administration Interfaces
 
-- **Administrator**. A Java Swing desktop client for managing channels, viewing messages, configuring settings, and monitoring the system. Connects to the server over HTTPS using a RESTful API. Requires a compatible launcher such as Ballista or the NextGen™ Connect Administrator Launcher (MCAL).
+- **Administrator**. A Java Swing desktop client for managing channels, viewing messages, configuring settings, and monitoring the system. Connects to the server over HTTPS using a RESTful API. Requires a compatible launcher; see [Administrator GUI](Administrator-GUI) for the available options.
 - **[Web Administrator](Web-Administrator)**. A browser-based administrator installed as the Web Support extension and served by the engine's own embedded Jetty. Read/write against the same REST API, so it and the desktop client can be used against one engine at the same time. Requires 4.6.0.
 - **Command Line Interface (CLI)**. A terminal-based client for scripting and headless administration. Uses the same REST API as the Administrator.
 

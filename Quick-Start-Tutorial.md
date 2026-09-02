@@ -7,7 +7,7 @@ This tutorial walks you through creating your first channel to receive, transfor
 ## Prerequisites
 
 - OIE Server is installed and running (see [Installation Guide](Installation-Guide))
-- A compatible Administrator launcher is installed (such as [Ballista](https://github.com/OpenIntegrationEngine/ballista) or the NextGen™ Connect Administrator Launcher)
+- A compatible Administrator launcher is installed (see [Administrator GUI](Administrator-GUI) for the options)
 
 ---
 

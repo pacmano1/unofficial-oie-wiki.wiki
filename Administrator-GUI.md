@@ -12,8 +12,9 @@ The Administrator is a Java-based desktop application for managing and configuri
 
 The Administrator requires a launcher application to start. The following launchers are available:
 
-- [Ballista](https://github.com/OpenIntegrationEngine/ballista). Open-source launcher from the OIE project
-- NextGen™ Launcher. The launcher included with NextGen™ Connect / Mirth Connect™
+- [Ballista](https://github.com/kayyagari/ballista). Open source launcher by Kiran Ayyagari, built on Tauri
+- [Launcher](https://github.com/diridium-com/launcher). Open source fork of Ballista, MPL 2.0
+- NextGen™ Launcher (MCAL). The closed-source launcher included with NextGen™ Connect / Mirth Connect™
 - Bridgelink
 
 ### Direct Connection

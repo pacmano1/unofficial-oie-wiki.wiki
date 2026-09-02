@@ -159,7 +159,7 @@ You can also start the server directly from the command line:
 
 ### 2. Access the Administrator
 
-1. Install an Administrator launcher such as [Ballista](https://github.com/OpenIntegrationEngine/ballista), NextGen™ Launcher, or Bridgelink.
+1. Install an Administrator launcher such as [Ballista](https://github.com/kayyagari/ballista) or [Launcher](https://github.com/diridium-com/launcher). See [Administrator GUI](Administrator-GUI) for the full list.
 2. Launch the Administrator and connect to `https://localhost:8443`
 3. Log in with the default credentials:
    - **Username:** `admin`
