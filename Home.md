@@ -11,17 +11,6 @@ Nothing further is maintained here.
 Parts were incomplete, some code samples were not best practice, and organization
 of topics needed improvement.
 
-## Finding a page
-
-Use the search on the documentation site. Every page that was here has a
-counterpart there under **Documentation**, though some names changed:
-Message Processing is now Message Lifecycle, Installation Guide is Installation,
-Quick Start Tutorial is Getting Started, Administrator GUI is Accessing the
-Administrator, and Plugins and Extensions is the Plugin Guide.
-
-The migration is still landing, so a page may reach the site shortly after this
-notice does.
-
 ## Contributing
 
 The documentation is a repository like any other:
