@@ -8,17 +8,8 @@ Nothing further is maintained here.
 
 ## Why
 
-This wiki was written quickly and large parts of it were wrong. A later review
-checked every code sample on the migrated pages against the engine source and
-found defects in 14 of 38 JavaScript samples, clustered exactly where a newcomer
-copies first: database connections that leak on any error path, logging written
-per message with no channel name, two samples writing patient data to the server
-log at the shipped level, and configuration blocks that fail silently when
-pasted because a trailing `#` becomes part of the value.
-
-Those pages have been corrected and now live on the documentation site, where
-changes are reviewed before they ship. Leaving the originals here, findable by
-search and indistinguishable from good documentation, was the worse option.
+Parts were incomplete, some code samples were not best practice, and organization
+of topics needed improvement.
 
 ## Finding a page
 
