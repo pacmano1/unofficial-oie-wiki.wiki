@@ -11,14 +11,6 @@ Nothing further is maintained here.
 Parts were incomplete, some code samples were not best practice, and organization
 of topics needed improvement.
 
-## Contributing
-
-The documentation is a repository like any other:
-[openintegrationengine/docs-website](https://github.com/OpenIntegrationEngine/docs-website).
-Corrections go through a pull request. If you know something on the site is
-wrong and would rather not write the fix,
-[open an issue](https://github.com/OpenIntegrationEngine/docs-website/issues).
-
 ## History
 
 Nothing is deleted. Every version of every page that was here remains in this
